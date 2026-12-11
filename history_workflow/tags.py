@@ -78,8 +78,8 @@ def validate_snapshot(data, clock=None):
     return data
 
 
-def import_snapshot(root, data):
-    validate_snapshot(data)
+def import_snapshot(root, data, clock=None):
+    validate_snapshot(data, clock)
     folder = root/'02_公共素材库/平台热点库'
     ident = uuid.uuid4().hex[:12]
     write(folder/f'历史快照/{data["retrieved_at"][:10]}_{ident}.json', data)
@@ -87,13 +87,15 @@ def import_snapshot(root, data):
     return {'saved':str(folder/'最新快照.json'), 'snapshot_hash':digest(data)}
 
 
-def library(root):
+def library(root, clock=None):
     p = root/'02_公共素材库/平台热点库/最新快照.json'
-    return validate_snapshot(read(p)) if p.exists() else None
+    return validate_snapshot(read(p), clock) if p.exists() else None
 
 
 def match(state, settings, snapshot, platforms, content_tags=(), clock=None):
     clock = clock or datetime.now(timezone.utc)
+    if snapshot is not None:
+        validate_snapshot(snapshot, clock)
     script = state.get('script',{}).get('text','')
     title = (state.get('publication') or {}).get('title','')
     corpus = title + '\n' + script

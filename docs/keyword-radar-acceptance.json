@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-11-03T15:28:32.021980+00:00",
+  "status": "IMPLEMENTED_WITH_PENDING_EXTERNAL_ACCEPTANCE",
+  "baseline": {
+    "status": "READ_ONLY_INSPECTED",
+    "legacy_collector": "manual only; automatic NOT_CONFIGURED",
+    "reuse": "shared raw archive directory, read-only SQLite snapshot bridge, workflow lock and atomic write"
+  },
+  "live_source": {
+    "platform": "百度",
+    "run_id": "RUN-6f79d54209114980",
+    "snapshot_id": "SNAP-c1295ed512d39c0ed7ae8691",
+    "fetched_at": "2026-11-03T15:25:43.375979+00:00",
+    "source_updated_at": "2026-11-03T15:25:22+00:00",
+    "response_raw": {
+      "path": "01_选题库/热点中心/production/00_原始快照/f54c13b3457975cfcd5a3cc8fcaa68d1b189e2c01201bb2c1492b0dcc723448e.json",
+      "sha256": "f54c13b3457975cfcd5a3cc8fcaa68d1b189e2c01201bb2c1492b0dcc723448e",
+      "secrets_removed": true
+    },
+    "normalized_raw": {
+      "path": "01_选题库/热点中心/production/00_原始快照/0b567d408ef60c27067a781c5476d0bf04b0ba1a05f8e682a1fdf6e0f65b2cb5.json",
+      "sha256": "0b567d408ef60c27067a781c5476d0bf04b0ba1a05f8e682a1fdf6e0f65b2cb5",
+      "secrets_removed": true
+    },
+    "coverage": {
+      "returned_count": 51,
+      "retained_count": 50,
+      "truncated": true
+    },
+    "field_replay": {
+      "method": "machine exact JSON pointer comparison",
+      "rows_checked": 50,
+      "exact_matches": 50,
+      "scope": [
+        "word",
+        "hotScore",
+        "list_position rather than rank"
+      ],
+      "human_field_review": "NOT_DONE"
+    },
+    "distinct_effective_samples": 1,
+    "required_samples": 3,
+    "acceptance": "PENDING"
+  },
+  "cache_test": {
+    "report_id": "REPORT-016ceaee1f01468b",
+    "status": "PASS",
+    "requests": 0,
+    "observation_time_preserved": true
+  },
+  "episode_state_check": {
+    "status": "PASS",
+    "scope": "live cache refresh and show",
+    "files": 8,
+    "hashes_before_after": {
+      "/Users/liming/Documents/ChatGPT/长视频历史故事/production/EP003_严嵩赏识的官员，为何升官后反而弹劾严嵩？/00_项目记录/工作台状态.json": "a2809f2d5e9c467552d64da0bbe8318aaa41e04c42e8d36f55ab421a33275fa8",
+      "/Users/liming/Documents/ChatGPT/长视频历史故事/production/EP005_苏武被困十九年，最后是谁把他带回了汉朝？/00_项目记录/工作台状态.json": "1454c09f330efa1a3ef2a5b6526eb29fec9856652b89f96cd589b282d9c466a7",
+      "/Users/liming/Documents/ChatGPT/长视频历史故事/production/EP008_狄仁杰被诬谋反，为什么一进牢房就认了罪？/00_项目记录/工作台状态.json": "138bc8cc431f712cdd007d111c84ae82b61ac38be55b0928c8b5e33d4739d5cb",
+      "/Users/liming/Documents/ChatGPT/长视频历史故事/production/EP001_鸿门宴_真实生产验证/00_项目记录/工作台状态.json": "21b93ef2b02e29e0e992d94ba0cb817a9dc48db8b14ff16689f3d4e002485a1a",
+      "/Users/liming/Documents/ChatGPT/长视频历史故事/production/EP006_岳飞已经打到朱仙镇，为什么一天接到十二道班师令？/00_项目记录/工作台状态.json": "d5b5975065f0bcffc7bb97b28bdbc556a77f2a39cb03b810b5c4103bd3a93757",
+      "/Users/liming/Documents/ChatGPT/长视频历史故事/production/EP004_唐伯虎进京赶考，为何从解元变成了囚犯？/00_项目记录/工作台状态.json": "95179823eecda4d4c03ac9dfa6ce6ec5378ad66c218b214981e5c9a899de4379",
+      "/Users/liming/Documents/ChatGPT/长视频历史故事/production/EP002_张居正倒台后：两个同乡走进抄家官的后堂/00_项目记录/工作台状态.json": "db3ae8512a77af04668bcfdf32d1928dc82a8aa31122b29d02fc0d7fb21ff65d",
+      "/Users/liming/Documents/ChatGPT/长视频历史故事/production/EP007_玄奘刚出玉门关，带路人为什么不肯再走？/00_项目记录/工作台状态.json": "dcbb0ae2d9271d15d79b5dfbaad4c8934d041406d69d6a018d55146367c1f241"
+    }
+  },
+  "classification": {
+    "method": "conservative rule hints plus explicit version-bound review",
+    "human_gold_cases": 0,
+    "required_cases": 60,
+    "development_cases": 0,
+    "locked_test_cases": 0,
+    "precision": null,
+    "recall": null,
+    "status": "NOT_ACCEPTED",
+    "reason": "未取得人工核对真值，不能用生成者自评冒充金标准"
+  },
+  "cost": {
+    "requests": 1,
+    "model_calls": 0,
+    "tokens": null,
+    "third_party_cost": null,
+    "reason": "无计费回执；墙钟不等于算力"
+  },
+  "disabled": [
+    "selection binding",
+    "promotion matching",
+    "publishing",
+    "scheduled collection"
+  ],
+  "remaining": [
+    "两个以上额外真实有效观测时点及人工逐字段核对",
+    "60例人工真值、事件/实体隔离的30开发30锁定测试和误例统计",
+    "按真实试运行补充误差、来源漂移和费用证据"
+  ],
+  "tests": {
+    "status": "PASS",
+    "full_suite": {
+      "passed": 167,
+      "seconds": 20.49
+    },
+    "final_radar_regression": {
+      "passed": 24
+    },
+    "scope": "合成确定性测试；不替代真实来源三时点与人工金标准验收"
+  }
+}

@@ -25,6 +25,9 @@ def config(root):
 
 
 def seconds(state):
+    if state.get('timing_contract_version') and state.get('audio_acceptance'):
+        from .timing import project, policy
+        return project(state['audio_acceptance']['seconds'],policy(state))
     measured=(state.get('estimate') or {}).get('video_seconds')
     if measured:return measured
     if (state.get('script') or {}).get('text'):

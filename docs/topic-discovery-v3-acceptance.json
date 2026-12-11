@@ -1,0 +1,54 @@
+{
+  "version": "V3",
+  "recorded_at": "2026-11-03T16:01:27.449202+00:00",
+  "design_package": "incoming/keyword_radar_v3",
+  "implementation": [
+    "默认直接选题与显式词条入口",
+    "账号画像与共享A/B推荐资格门",
+    "有限OpenCLI双路径检索及失败归档",
+    "报告/卡片/词条/观测版本绑定",
+    "独立词条研究会话与桌面副本",
+    "研究来源/关系/争议/推广边界/时长检查",
+    "本地故事去重与不足3条拦截",
+    "复用原正式批次/建集/完整目录",
+    "当前集与研究会话隔离",
+    "旧库保留与合格视图迁移"
+  ],
+  "regression_commands": [
+    ".venv/bin/python -m pytest tests/test_discovery.py tests/test_keyword_radar.py tests/test_topics.py tests/test_workflow_v6.py -q",
+    ".venv/bin/python -m pytest -q"
+  ],
+  "targeted_result": {
+    "passed": 82,
+    "seconds": 8.22
+  },
+  "full_suite": {
+    "passed": 190,
+    "seconds": 20.48,
+    "status": "PASS"
+  },
+  "DM01_DM12": "合成回放覆盖；默认start显式断言热榜服务未调用，非真实内容选题质量验收",
+  "V2_rules": "完整36项原规格保留在incoming/keyword_radar_v3/04_回归验收_V3.md；tests/test_discovery.py覆盖主要正反例，不将未完成业务验收标PASS",
+  "live_checks": {
+    "douyin_board": "TIMEOUT_20_SECONDS",
+    "douyin_vertical": "TIMEOUT_20_SECONDS",
+    "weibo_board": "TIMEOUT_20_SECONDS",
+    "weibo_vertical": "TIMEOUT_20_SECONDS"
+  },
+  "not_accepted": [
+    "V2-17完整垂直发现到合格真实卡片端到端：未获得App结果；仅有限发现路径代码回放",
+    "抖音微博3个不同有效观测时点",
+    "真实A/B全部卡与部分拒绝样本逐字段人工核验",
+    "人工金标准精确率/召回率",
+    "已核验平台话题存在性和跨平台独立ID",
+    "自动模型史料检索/自动内容语义审核服务"
+  ],
+  "limits": [
+    "代码检查结构、引用、时效与版本；不将schema完整冒充史实成立",
+    "OpenCLI有效返回目前仅保存线索，时间指标语义未核验不能自动升级A/B",
+    "检索/拓展实际由Codex按任务执行并提交真实回执；不会自动编造3个候选",
+    "合格A/B卡当前0条，原始泛榜50条保留",
+    "未自动发布、未报名、未修改旧集"
+  ],
+  "migration_record": "docs/topic-discovery-v3-migration.json"
+}

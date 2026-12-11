@@ -1,3 +1,13 @@
+# V8 累计更新
+
+新建稿件默认采用 MiniMax 自然讲述规则 v3：生成稿默认没有控制标签或自动停顿；经网页能力核验和实际小样试听后，才可通过 `minimax-plan` 绑定少量语义标签。旧集保持原配音快照，使用 `minimax-upgrade` 显式升级。操作和验收状态见 [MiniMax 配音说明](docs/minimax.md)。
+
+当前工作区已启用双方向菜单、版本化资料与案件库、样音时长合同、说书证据映射、有限续跑和独立播放量对照。使用、迁移与实际验证边界见 [V8说明](docs/workflow-v8.md)。旧集保留原快照；真实MiniMax样音、全片听审及新集端到端验证仍按证据执行。
+
+# V6流程升级
+
+新增入口、音频收件与证据门禁见 [V6使用说明](docs/workflow-v6.md)。启动研究任务由Codex实际执行，命令不生成虚构候选或审核。
+
 # 历史视频内容生产工作台
 
 用于管理历史视频的选题、资料与主张、稿件审核、配音交接、剪辑计划、交付版本及制作预算。支持多个候选选题供选择，选定后补充个人想法，并将内容要求带入创作和审核。
@@ -18,7 +28,7 @@
 
 每集锁稿后自动建立发布包草稿。创作助手从锁稿提炼简介和悬念，通过 `publication-package 集名 --file 文案.json` 生成一份各平台发布资料汇总及结构化JSON，封面放在同包的封面目录。发布标题与视频完整标题逐字一致，吸引句单列为可选副标题文案；改标题、改稿或修改生成文件后，`publication-check` 会要求重新生成。程序只准备资料，不执行发布。详见[发布文案包说明](docs/publishing.md)。
 
-默认支持抖音、B站、西瓜视频、今日头条、微信视频号、快手、YouTube、小红书、支付宝、拼多多。每周保存本地热点快照，结合锁稿和账号定位筛选相关标签，保留采用/排除依据；缺失、过期及无关热点不会直接采用。每集默认交付四套通用封面：竖屏3:4、9:16，横屏4:3、16:9。见[标签与每周执行流程](docs/platform-tags.md)及[官方推荐规则与出处](docs/platform-recommendations.md)。
+默认支持抖音、B站、西瓜视频、今日头条、微信视频号、快手、YouTube、小红书、支付宝、拼多多。每周保存本地热点快照，结合锁稿和账号定位筛选相关标签，保留采用/排除依据；缺失、过期及无关热点不会直接采用。每集默认交付四套通用封面及喜马拉雅方形封面：竖屏3:4、9:16，横屏4:3、16:9。见[标签与每周执行流程](docs/platform-tags.md)及[官方推荐规则与出处](docs/platform-recommendations.md)。
 
 各平台收益计划、查看入口及待办也写入同一发布包，公开规则与本账号资格分开记录。每周复查门槛、原创/AI内容和首发限制；超过7天提示重查，索引变化使旧包过期。详见[长视频收益计划与参与路径](docs/platform-monetization.md)。程序不自动报名、签约或推算收入。
 
@@ -31,7 +41,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-workflow.txt
 ./scripts/history-workflow init --output-dir "$HOME/Desktop/历史故事长篇"
 ./scripts/history-workflow topic-options examples/topic-options.json
-./scripts/history-workflow topic-select history-topics-001 --minimum 120 --maximum 180
+./scripts/history-workflow topic-select history-topics-001 --minimum 900 --maximum 1800
 ```
 
 最后一步显示候选内容，输入编号后可补充个人想法。后续可用 `idea 集名 想法.txt` 继续追加。Windows 可使用 `.venv/Scripts/python -m history_workflow` 替代 shell 入口。
@@ -63,3 +73,21 @@ python3.12 -m venv .venv
 ## 时长与正文配图
 
 新正式集默认15—60分钟，最大一小时。正文配图预算提高到每分钟约1.5张、最低12张；开场、核心事件、转折和结局要分别规划关键图片，并校验其与段落及实际镜头的对应关系。详见[画面资源规划](docs/visual-planning.md)。
+
+MiniMax独立配音稿：导入口播稿时自动附带，或使用 `minimax-package` 单独生成。详见[使用说明](docs/minimax.md)。
+
+## 单场景播放器交接
+
+新增可选[豆包＋Jianying Editor播放器版本](docs/player-version.md)，复用封面与完整旁白，节省多图生成。输出交接素材与本地预览，不自动剪辑，也不冒充剪映原生工程。
+
+
+2026-11-02封面规格更新：每集默认交付五套，保留16:9、4:3、3:4、9:16四套通用封面，新增喜马拉雅1:1方形封面。项目交付1080×1080 PNG，满足用户指定至少500×500、文件严格小于10MB（按10,000,000字节检查）；文件名为“喜马拉雅封面_1080x1080.png”。仅主标题和已有副标题，不添加平台角标。新集自动快照，旧集显式refresh并保留历史；逐图核验标题、人物、像素、字节及哈希。此项是封面适配，不自动增加发布平台或执行上传。
+
+
+### 热门词条雷达
+
+`./scripts/history-workflow radar refresh` 更新公共词库；`radar show` 查看，`radar inspect KW-...` 查证据，`radar favorite --report-id REPORT-... --index 3` 收藏。默认启动直接研究至少3个候选，不调用雷达；明确“热词找故事”才进入 keyword-stories。选词可进入独立故事研究，选故事后才建集；不自动采用到发布。
+
+当前百度公开热榜适配器已接通，抖音未配置。桌面词库在“历史故事长篇/01_选题库/热门词条库”，工作区保存权威与原文。字段回放测试不等于人工分类准确率验收；详见 [使用与边界](docs/keyword-radar.md) 和 [验收记录](docs/keyword-radar-acceptance.json)。
+
+双入口、词到故事与迁移说明：[V3操作指南](docs/topic-discovery-v3.md)。

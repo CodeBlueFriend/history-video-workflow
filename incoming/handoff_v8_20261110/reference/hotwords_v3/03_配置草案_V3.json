@@ -1,0 +1,136 @@
+{
+  "document_status": "DESIGN_PROPOSAL_NOT_INSTALLED",
+  "version": "account-radar-v3-dual-entry",
+  "account_profile": {
+    "name": "长灯说史",
+    "scope": "Chinese historical storytelling by default",
+    "hard_gate": true,
+    "allowed_objects": [
+      "historical_person",
+      "historical_event",
+      "historical_place_context",
+      "historical_institution",
+      "artifact_archaeology",
+      "documented_cultural_history"
+    ],
+    "reject_weak_links": [
+      "same_surname",
+      "homophone",
+      "same_character_only",
+      "abstract_human_nature_analogy",
+      "modern_city_name_only"
+    ],
+    "reject_unrelated": [
+      "celebrity_private_life",
+      "automotive_brand_news",
+      "generic_modern_incident"
+    ]
+  },
+  "source_policy": {
+    "core_to_verify": [
+      "douyin",
+      "weibo"
+    ],
+    "optional_app_extensions": [
+      "bilibili",
+      "xiaohongshu",
+      "kuaishou",
+      "weixin_channels"
+    ],
+    "auxiliary_only": [
+      "web_search",
+      "baidu",
+      "historical_institutions"
+    ],
+    "core_capabilities": {
+      "douyin": "NOT_TESTED",
+      "weibo": "NOT_TESTED"
+    },
+    "one_core_unavailable": "PARTIAL_not_full_coverage",
+    "no_core_available": "NO_VERIFIED_CORE_APP_COLLECTION"
+  },
+  "discovery": {
+    "routes": [
+      "actual_app_board_filter",
+      "in_app_history_vertical_search"
+    ],
+    "seed_is_final_hot_keyword": false,
+    "generic_web_fallback_counts_as_app_search": false,
+    "content_window_days_primary_proposal": 7,
+    "content_window_days_extended_proposal": 30,
+    "lifetime_metrics_imply_recent_growth": false,
+    "max_board_checks_per_core_per_run_proposal": 1,
+    "max_vertical_queries_total_proposal": 6,
+    "vertical_query_reserved_per_core_proposal": 3,
+    "max_model_batches_proposal": 2,
+    "schedule": "on_demand_only"
+  },
+  "recommendation": {
+    "shared_validator_all_surfaces": true,
+    "trust_imported_usable_boolean": false,
+    "require_account_match": true,
+    "require_entity_resolution": true,
+    "require_context_evidence": true,
+    "require_usage_card": true,
+    "sections": [
+      "A_exact_term_app_signal",
+      "B_recent_content_signal_no_term_heat_inheritance"
+    ],
+    "minimum_count": 0,
+    "unrelated_raw_items_in_default_report": false,
+    "heat_unknown_in_main_recommendations": false,
+    "account_usage_suggestions": true,
+    "auto_topic_binding": false,
+    "auto_episode_binding": false,
+    "auto_publish": false
+  },
+  "migration": {
+    "preserve_raw_data_and_favorites": true,
+    "legacy_records_status": "LEGACY_NEEDS_ACCOUNT_REVIEW",
+    "rebuild_eligible_view": true,
+    "overwrite_published_materials": false
+  },
+  "notes": [
+    "This is a proposal, not a runtime configuration already applied.",
+    "Only account-level usage suggestions are enabled in this design; episode use needs content verification later.",
+    "Platform metric thresholds require actual calibration before recommendations use them.",
+    "V3 removes mandatory radar from startup; explicit keyword research produces story candidates before episode creation."
+  ],
+  "entry_routing": {
+    "default_mode": "direct_topic",
+    "direct_commands": [
+      "启动",
+      "启动程序",
+      "直接选题",
+      "今天讲什么"
+    ],
+    "direct_calls_radar": false,
+    "keyword_commands": [
+      "先看热词",
+      "检索热门词条",
+      "从热点里找历史故事"
+    ],
+    "refresh_only_returns_after_action": true,
+    "keyword_empty_policy": "report_and_offer_switch_wait_for_user",
+    "default_change_requires_user_setting": true
+  },
+  "story_discovery": {
+    "enabled_on_explicit_keyword_research_intent": true,
+    "select_keyword_creates_episode": false,
+    "select_story_creates_episode": true,
+    "target_story_cards": [
+      3,
+      5
+    ],
+    "formal_batch_minimum": 3,
+    "insufficient_results_policy": "show_research_cards_and_missing_evidence_not_formal_batch",
+    "expand_requires_historical_sources": true,
+    "story_relation_and_promotion_permission_separate": true,
+    "search_sources": "historical_materials_and_existing_story_index_not_limited_to_apps",
+    "max_external_search_requests_per_session_proposal": 8,
+    "max_automatic_revision_rounds_proposal": 2,
+    "save_selected_keyword_and_observation_versions": true,
+    "custom_keyword_allowed": true,
+    "custom_keyword_without_signal_label": "USER_SPECIFIED_HEAT_UNVERIFIED"
+  }
+}

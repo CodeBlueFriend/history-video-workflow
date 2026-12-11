@@ -60,8 +60,10 @@ def inputs(episode, content, settings, analysis=None, covers=None):
                    'cover_assets':{k:{f:a.get(f) for f in ('sha256','path','publication_title','main_title','subtitle')} for k,a in episode.s.get('assets',{}).items() if a.get('kind')=='cover'}})
 
 
-def build(episode, data=None):
-    episode.require_locked()
+def build(episode, data=None, *, draft=False):
+    if not draft:
+        episode.require_locked()
+    require(bool(episode.s.get('script')), '缺少可供提炼的文稿')
     title = video_title(episode.s)
     if data is None:
         bound = episode.s.get('publication_copy_script_hash') == digest(episode.s['script'])
@@ -88,7 +90,7 @@ def build(episode, data=None):
             article={'status':'STALE_NEEDS_ADAPTATION','reason':str(exc)}
     analysis['toutiao_article']=article
     complete = all(content[k] for k in ('body', 'short_body', 'content_note'))
-    return {'schema': 2, 'status': 'COPY_READY_FOR_PLATFORM_REVIEW' if complete else 'DRAFT_NEEDS_COPY',
+    return {'schema': 2, 'draft': draft, 'status': 'COPY_PREPARED_SCRIPT_REVIEW_PENDING' if draft else ('COPY_READY_FOR_PLATFORM_REVIEW' if complete else 'DRAFT_NEEDS_COPY'),
             'title': title, 'copy': content, 'settings': settings,
             'input_hash': inputs(episode, content, settings, analysis, covers),
             'tag_analysis': analysis, 'covers': covers,
@@ -102,9 +104,14 @@ def build(episode, data=None):
             'notice': '文案就绪不代表成片验收通过、已发布或已获收益资格；发布前复核本账号页面。'}
 
 
-def save_package(episode, data=None):
-    bundle = build(episode, data)
+def save_package(episode, data=None, *, draft=False):
+    bundle = build(episode, data, draft=draft)
     records = episode.s.get('publication_packages', [])
+    if records and records[-1].get('draft', False) == draft and records[-1]['input_hash'] == bundle['input_hash']:
+        try:
+            return {**check_package(episode), 'reused': True}
+        except (WorkflowError, OSError):
+            pass
     version = len(records) + 1
     folder = episode.path / f'08_发布包/历史版本/v{version:03d}_{uuid.uuid4().hex[:8]}'
     write(folder / '发布文案.json', bundle)
@@ -130,7 +137,7 @@ def save_package(episode, data=None):
             shutil.copy2(source,target)
     from .covers import DEFAULTS as COVER_DEFAULTS
     cover_labels={k:v['label'] for k,v in {**COVER_DEFAULTS['targets'],**COVER_DEFAULTS['optional_targets'],**(episode.s.get('cover_plan') or {}).get('targets',{})}.items()}
-    lines=['# 本集发布资料', '', '完整视频标题：'+bundle['title'], '',
+    lines=['# 本集发布资料', '', '资料状态：'+('文案已准备；稿件正式锁稿及成片最终验收待完成。' if draft else bundle['status']), '', '完整视频标题：'+bundle['title'], '',
            '封面主标题：'+(episode.s.get('publication') or {}).get('main_title', bundle['title']), '',
            '封面副标题：'+(episode.s.get('publication') or {}).get('subtitle',''), '',
            '可选简介吸引句：'+bundle['copy']['subtitle'], '',
@@ -178,7 +185,7 @@ def save_package(episode, data=None):
               '手动发布：打开HTML，分别复制标题和排版正文；上传后复核段落、标题、内容说明及封面。当前未执行上传。', '']
     lines += ['## 发布前检查', '', bundle['notice'], bundle['tag_analysis']['notice']]
     write(folder / '发布资料汇总.md', '\n'.join(lines)+'\n')
-    record = {'version': version, 'time': now(), 'input_hash': bundle['input_hash'],
+    record = {'version': version, 'time': now(), 'input_hash': bundle['input_hash'], 'draft': draft,
               'status': bundle['status'], 'directory': str(folder.relative_to(episode.path)),
               'files': [{'path': str(f.relative_to(episode.path)), 'sha256': file_hash(f)}
                         for f in sorted(folder.rglob('*')) if f.is_file()]}
@@ -190,11 +197,10 @@ def save_package(episode, data=None):
 
 
 def check_package(episode):
-    episode.require_locked()
     records = episode.s.get('publication_packages', [])
     require(records, '缺少发布文案包；先运行publication-package')
     latest = records[-1]
-    current = build(episode)
+    current = build(episode, draft=latest.get('draft', False))
     require(latest['input_hash'] == current['input_hash'], '发布文案包已过期：正文、标题、文案或配置变化，请重新生成')
     for item in latest['files']:
         path = inside(episode.path, item['path'])

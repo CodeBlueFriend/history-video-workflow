@@ -17,15 +17,22 @@ def generate(folder: Path, state, stage, version):
     sections = []
     defaults = state.get('editing_defaults', {})
     if defaults:
-        sections.append(('项目默认剪辑参数', ['本版生成时的项目参数快照；逐镜头实际设置与安全检查仍以镜头表为准。', pretty(defaults)]))
+        sections.append(('项目默认剪辑参数', ['本集冻结参数快照；逐镜头实际设置与安全检查仍以镜头表为准。', pretty(defaults)]))
     if state.get('cover_plan'):
         labels = '、'.join(spec['label'] for spec in state['cover_plan']['targets'].values())
-        sections.append(('平台封面任务', [labels + '分别构图；锁稿后可与配音独立推进，导出后逐套核验像素尺寸。', pretty(state['cover_plan'])]))
+        sections.append(('平台封面任务', [labels + '分别构图；当前完整音频验收后按队列制作，导出后逐套核验像素尺寸。', pretty({**state['cover_plan'], 'generation_stage': '当前完整音频验收后按队列制作（V6硬门禁）'})]))
     if state.get('visual_policy'):
         from .visuals import report
         sections.append(('正文图片与关键画面规划', [pretty(report(state))]))
     e = state['estimate']
-    sections.append(('版本与时长', [f'本版状态：{label}。', f'锁稿版本：v{state["script"]["version"]}。锁稿输入校验：{state["lock"]["input_hash"]}', f'成片接受区间：{state["range"][0]} 至 {state["range"][1]} 秒。', f'文稿有效长度：{e["characters"]} 字。语速：{e["rate"]:.2f} 字/分钟，依据：{e["basis"]}。', f'预计旁白：{e["audio_seconds"]:.2f} 秒。预计视频：{e["video_seconds"]:.2f} 秒。估算不能替代成片实测。']))
+    if e.get('rate') is None:
+        policy = state.get('direct_audio_policy') or {}
+        rate_text = f'未实测；当前计划假设区间 {policy.get("rate_range", ["未知", "未知"])[0]}—{policy.get("rate_range", ["未知", "未知"])[1]} 字/分钟'
+    else:
+        rate_text = f'{e["rate"]:.2f} 字/分钟'
+    prediction = e.get('prediction_interval')
+    interval_text = f'预测视频区间：{prediction[0]:.2f} 至 {prediction[1]:.2f} 秒。' if prediction else ''
+    sections.append(('版本与时长', [f'本版状态：{label}。', f'锁稿版本：v{state["script"]["version"]}。锁稿输入校验：{state["lock"]["input_hash"]}', f'成片接受区间：{state["range"][0]} 至 {state["range"][1]} 秒。', f'文稿有效长度：{e["characters"]} 字。语速：{rate_text}，依据：{e["basis"]}。', f'预计旁白：{e["audio_seconds"]:.2f} 秒。预计视频：{e["video_seconds"]:.2f} 秒。{interval_text}估算不能替代成片实测。']))
     audio = []
     for task in state['audio_tasks']:
         asset = state['assets'].get(task['id'], {})
@@ -50,7 +57,7 @@ def generate(folder: Path, state, stage, version):
     for sid,s in state['sources'].items():
         sources.extend([f'{sid}　{s["title"]}　体裁 {s["genre"]}', f'定位：{s["locator"]}。获取状态：{s["access"]}。获取日期：{s["obtained_at"]}。', f'署名或作者：{s.get("author", "待核对")}。链接：{s.get("url", "未提供")}。'])
     sections.append(('资料来源', sources))
-    sections.append(('字幕音轨与交接要求', ['按 A 编号顺序使用确认旁白；不改写、不换声、不自动删除评书停顿。', '字幕以锁稿正确文字为准。尚无真实逐字对齐；由外部工具识别或导入可靠字幕，并复查人名、年代及限定语。', '正文使用少量代表场景背景图，30分钟默认参考6张，封面另算。默认自然缓慢运动，静止必须有完整例外记录。', '画面叠化不改变旁白长度。按实测旁白检查镜头覆盖并集，不重复加减转场时长。', '配乐默认关闭。外部工具按已核验能力人工设置；本包不是剪辑软件原生工程。']))
+    sections.append(('字幕音轨与交接要求', ['按 A 编号顺序使用确认旁白；不改写、不换声、不自动删除评书停顿。', '字幕以锁稿正确文字为准。尚无真实逐字对齐；由外部工具识别或导入可靠字幕，并复查人名、年代及限定语。', '正文源图数量和已审例外以本集图片规划快照为准；封面另算。默认自然缓慢运动，静止必须有完整例外记录。', '画面叠化不改变旁白长度。按实测旁白检查镜头覆盖并集，不重复加减转场时长。', '配乐默认关闭。外部工具按已核验能力人工设置；本包不是剪辑软件原生工程。']))
     export=state['export']
     execution=['尚未执行，实际工具设置、工程和成片待回填。']
     if export:

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "enabled": true,
+  "model": "speech-2.8-hd",
+  "model_basis": "RECOMMENDED_NOT_USER_CONFIRMED",
+  "emotion": "auto",
+  "internal_pause_seconds": 0.5,
+  "paragraph_min_characters": 80,
+  "delivery": "MINIMAX_WEB_MANUAL",
+  "web_support": "NOT_VERIFIED",
+  "pacing_version": 3,
+  "paragraph_pause_seconds": 0.8,
+  "section_pause_seconds": 1.5,
+  "automatic_pause_policy": "NONE",
+  "control_policy": "CANDIDATES_REQUIRE_MODEL_AND_WEB_SUPPORT_AND_LISTENING"
+}

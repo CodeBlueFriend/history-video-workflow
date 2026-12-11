@@ -14,7 +14,7 @@
 uv pip install --python .venv/bin/python -r requirements-workflow.txt
 ./scripts/history-workflow --help
 ./scripts/history-workflow init
-./scripts/history-workflow new '本集选题' --story-file examples/story.json --minimum 120 --maximum 180
+./scripts/history-workflow new '本集选题' --story-file examples/story.json --minimum 900 --maximum 1800
 ./scripts/history-workflow list
 ```
 
@@ -170,9 +170,9 @@ demo 明确生成合成资料、纯色图片和120秒正弦信号，审核记录
 
 可用 `./scripts/history-workflow deliver EP001_本集选题` 手工重试或再次导出。每次写入独立目录并校验文件哈希，不覆盖你之前的资料和备注。桌面不可写时，工作区操作仍已保存，命令会显示 delivery_error 和重试方法。
 
-## 锁稿后的并行生产
+## 锁稿后的串行生产（V6更新）
 
-锁稿后，配音、正文背景图、封面是可以独立推进的工作。图片按锁稿内容和来源设计，导入图片/封面不要求音频已生成或验收。等待音频期间应推进画面设计、生成和审查；真实音频回来后才确定镜头秒点、字幕对齐和时轴覆盖。已增加图片先于音频导入的回归测试。
+锁稿后先交付正式MiniMax稿，等待用户网页配音。收件不等于验收：当前音频全部完成解码、正文对应和真实听审后运行audio-accept，才进入锚点、正文图和四比例封面任务。图片、封面登记与镜头计划也执行同一门禁。
 
 用户先自行制作完整口播音频时，可用 `receive-audio EP001_本集选题 receipt.json` 接收。JSON包含file、source、rights、confirmed_mapping:true，可选voice和settings。程序建立覆盖完整锁稿的A001任务、保留原文件并测时；未确认的音色/设置保持空值，不把文件名推断当作实测配置。重复接收有既定任务时拒绝覆盖，应使用asset按编号导入。接收成功不等于试听通过。
 
@@ -192,9 +192,9 @@ demo 明确生成合成资料、纯色图片和120秒正弦信号，审核记录
 ./scripts/history-workflow topic-options examples/topic-options.json
 ./scripts/history-workflow topic-list history-topics-001
 # 交互显示选项，输入候选编号，再填写个人想法：
-./scripts/history-workflow topic-select history-topics-001 --minimum 120 --maximum 180
+./scripts/history-workflow topic-select history-topics-001 --minimum 900 --maximum 1800
 # 自动化调用必须明确编号：
-./scripts/history-workflow topic-select history-topics-001 B --idea '重点讲执行中的矛盾' --minimum 120 --maximum 180
+./scripts/history-workflow topic-select history-topics-001 B --idea '重点讲执行中的矛盾' --minimum 900 --maximum 1800
 # 选定后继续追加，替换为上一步实际返回的集名：
 ./scripts/history-workflow idea EP001_张居正改革的代价 我的想法.txt
 ```
@@ -209,7 +209,7 @@ demo 明确生成合成资料、纯色图片和120秒正弦信号，审核记录
 
 ## 通用比例封面与统一发布包
 
-每集锁稿后默认制作四套通用封面：横屏16:9（1920×1080）、横屏4:3（1440×1080）、竖屏3:4（1080×1440）、竖屏9:16（1080×1920）。文件名按画幅命名，不绑定平台。封面可与手动网页配音并行推进，逐套构图和实测，不能拉伸或裁掉文字、人物。
+每集锁稿后默认制作四套通用封面及喜马拉雅方形封面：横屏16:9（1920×1080）、横屏4:3（1440×1080）、竖屏3:4（1080×1440）、竖屏9:16（1080×1920）。文件名按画幅命名，不绑定平台。封面须在当前完整音频验收后制作，逐套构图和实测，不能拉伸或裁掉文字、人物。
 
 配置保存在`production/00_项目配置/封面规格配置.json`，新集快照到`cover_plan`。旧集用`cover-plan 集名 --refresh`显式更新并保留历史。`cover-status`按实际素材审核和尺寸检查，不能用计划冒充图片齐备。默认封面预算4张；四种画幅均需实际图片验收。
 
@@ -243,3 +243,6 @@ demo 明确生成合成资料、纯色图片和120秒正弦信号，审核记录
 新正式集默认15—60分钟，立项上限3600秒，定稿时长估算和实际成片验收继续检查本集接受区间。制作规划配置快照到visual_policy，进入交接版本校验。正文资源预算按锁稿字数估算时长，每分钟1.5张、最低12张；预算取规划数和镜头实际独立源图数中的较大值，封面单独计算。
 
 每项关键画面填写角色、说明、段落、必要性和独立源图编号，并在镜头表使用对应图片。程序检查数量、映射和长图复核，实际画面能否表现情节仍需创作者目检。旧集不静默修改原工程，样片及不足5分钟的测试不套用长片强制门槛。详见[输入格式及少图复核](visual-planning.md)。
+
+
+2026-11-02封面规格更新：每集默认交付五套，保留16:9、4:3、3:4、9:16四套通用封面，新增喜马拉雅1:1方形封面。项目交付1080×1080 PNG，满足用户指定至少500×500、文件严格小于10MB（按10,000,000字节检查）；文件名为“喜马拉雅封面_1080x1080.png”。仅主标题和已有副标题，不添加平台角标。新集自动快照，旧集显式refresh并保留历史；逐图核验标题、人物、像素、字节及哈希。此项是封面适配，不自动增加发布平台或执行上传。

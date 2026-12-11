@@ -11,7 +11,7 @@ from history_workflow.core import (Episode, WorkflowError, initialize, new_episo
 def ep(tmp_path):
     root = tmp_path/'中文桌面'/'历史故事长篇'
     initialize(root)
-    name = new_episode(root, '合成流程测试', 2, 3)['episode']
+    name = new_episode(root, '合成流程测试', 2, 3, production_kind='SAMPLE')['episode']
     e = Episode(root, name)
     e.content('source', {'id':'SRC001','title':'合成测试材料 非史料','genre':'测试','locator':'段一','excerpt':'甲乙丙丁戊己','access':'USER_PROVIDED','obtained_at':'2026-10-28'})
     e.content('claim', {'id':'C001','text':'仅验证软件','sources':['SRC001'],'reliability':'LIMITED','allowed_expression':'测试','reason':'合成样例','paragraphs':['P001']})
@@ -52,9 +52,24 @@ def imported(e, tmp_path):
         e.asset({'kind':kind,'id':aid,'file':str(file),'source':'合成测试','rights':'仅测试','confirmed_mapping':True,'scene':'合成矩形','paragraphs':['P001']})
         keys={'audio':['no_omission','no_repeat','no_truncation','voice_preserved'],'image':['identity','era','safe_motion','subtitle_space'],'cover':['consistency','readability','identity','rights']}[kind]
         e.verify_asset({'id':aid,'sha256':e.s['assets'][aid]['sha256'],'reviewer':'test fixture','evidence':'仅断言测试','checks':{k:True for k in keys}})
+        if kind == 'audio':
+            from history_workflow.intake import accept_audio
+            accept_audio(e)
     shot={'id':'K001','image':'IMG001','paragraphs':['P001'],'start':0,'end':2,'motion':'push','purpose':'测试运动','check_method':'合成测试','time_basis':'AUDIO_VERIFIED','anchor_evidence':'测试WAV时长','start_crop':[0,0,1,1],'end_crop':[0.01,0.01,.98,.98],'safety_review':'仅测试'}
     e.set_plan({'responsible':'test','shots':[shot],'transitions':[]})
     return e
+
+
+def prepare_render(e, tmp_path, monkeypatch):
+    from history_workflow.rendering import set_profile, start
+    settings={'resolution':'1280x720','frame_rate':30,'video_codec':'h264','quality':'CRF23','audio_policy':'copy-original-aac'}
+    sample=tmp_path/'sample.mp4';sample.write_bytes(b'synthetic short sample')
+    monkeypatch.setattr('history_workflow.core.duration',lambda path,video=False:10.0 if Path(path).name=='sample.mp4' else 2.1)
+    set_profile(e,{'settings':settings,'sample_file':str(sample),
+      'checks':{k:True for k in ('picture','captions','motion','audio','compatibility','size_estimate')},
+      'reviewer':'synthetic test actor','notes':'synthetic schema fixture; not a real media review'})
+    attempt=start(e,{'reason':'INITIAL','notes':'synthetic schema fixture'})
+    return settings,attempt
 
 
 def test_timing_units_and_pauses():
@@ -71,17 +86,18 @@ def test_project_editing_preferences_inherit_and_snapshot(ep):
     settings['captions'] = {'font_size_px_at_1080p': 60}
     settings['motion']['default_scale_change_percentage_points'] = 12
     write(path, settings)
-    name = new_episode(ep.root, '参数继承测试', 2, 3)['episode']
+    name = new_episode(ep.root, '参数继承测试', 2, 3, production_kind='SAMPLE')['episode']
     child = Episode(ep.root, name)
     assert child.s['editing_defaults'] == settings
+    frozen_before = copy.deepcopy(ep.s['editing_defaults'])
     lock(ep)
     document = ep.document('PLAN')
     snapshot = next(f for f in document['files'] if f['path'].endswith('结构快照.json'))
     frozen = json.loads((ep.path / snapshot['path']).read_text())
-    assert frozen['editing_defaults'] == settings
+    assert frozen['editing_defaults'] == frozen_before
     settings['captions']['font_size_px_at_1080p'] = 64
     write(path, settings)
-    assert json.loads((ep.path / snapshot['path']).read_text())['editing_defaults']['captions']['font_size_px_at_1080p'] == 60
+    assert json.loads((ep.path / snapshot['path']).read_text())['editing_defaults'] == frozen_before
 
 
 def test_incomplete_review_blocks(ep):
@@ -197,13 +213,16 @@ def test_export_is_not_acceptance(ep,tmp_path,monkeypatch):
     result=ep.handoff()
     assert Path(result['archive']).exists()
     video=tmp_path/'synthetic.mp4';video.write_bytes(b'fake media for mocked probe')
-    monkeypatch.setattr('history_workflow.core.duration',lambda *a,**k:2.1)
-    ep.register_export({'file':str(video),'project_url':'https://example.invalid/synthetic','settings':{'note':'test'},'executed_by':'synthetic'})
+    settings,attempt=prepare_render(ep,tmp_path,monkeypatch)
+    ep.register_export({'file':str(video),'project_url':'https://example.invalid/synthetic','settings':settings,'executed_by':'synthetic','render_attempt_id':attempt['render_attempt_id']})
+    from history_workflow.rendering import start as start_render
+    with pytest.raises(WorkflowError,match='禁止重复渲染'):
+        start_render(ep,{'reason':'INITIAL','notes':'synthetic duplicate attempt'})
     assert ep.s['status']=='PREVIEW_REVIEW' and ep.s['accepted'] is None
     with pytest.raises(WorkflowError): ep.accept({'video_hash':ep.s['export']['video']['sha256']})
     ep.accept({'video_hash':ep.s['export']['video']['sha256'],'reviewer':'test','evidence':'test','checks':{k:True for k in FINAL_CHECKS},'execution_matches_document':True})
     assert ep.s['status']=='FINAL_ACCEPTED' and ep.s['documents'][-1]['stage']=='FINAL'
-    assert ep.s['toutiao_article_task']['status']=='NEEDS_ADAPTATION'
+    assert 'toutiao_article_task' not in ep.s  # SAMPLE does not create formal article tasks
 
 
 def test_non_destructive_init(ep):
@@ -287,7 +306,7 @@ def test_default_runtime_is_not_desktop(tmp_path):
 
 def test_real_prewrite_reviews_and_version_invalidation(tmp_path):
     root=tmp_path/'project';initialize(root)
-    name=new_episode(root,'前置审核',1,10)['episode']
+    name=new_episode(root,'前置审核',900,1200)['episode']
     e=Episode(root,name)
     e.content('source',{'id':'SRC001','title':'材料','genre':'史书','locator':'段落','excerpt':'摘录','access':'READ','obtained_at':'2026-10-28'})
     e.content('claim',{'id':'C001','text':'主张','sources':['SRC001'],'reliability':'LIMITED','allowed_expression':'归因','reason':'依据','paragraphs':['P001']})
@@ -297,7 +316,7 @@ def test_real_prewrite_reviews_and_version_invalidation(tmp_path):
     e.content('outline','实际提纲')
     outline={**data,'role':'outline','input_hash':e.stage_signature('outline')}
     e.stage_review(outline)
-    e.content('script',{'text':'甲乙丙丁戊己。','author':'writer'})
+    e.content('script',{'text':'甲'*2700+'。','author':'writer'})
     e.timing({'rate':180})
     for role in ('fact','narrative','oral','coherence','clean'):e.review(review(e,role))
     assert e.blockers()==[]
@@ -319,14 +338,14 @@ def test_user_recording_can_arrive_without_tts_metadata(ep, tmp_path):
     with pytest.raises(WorkflowError, match='已有配音任务'): ep.receive_audio(data)
 
 
-def test_images_do_not_wait_for_audio(ep, tmp_path):
+def test_images_wait_for_accepted_audio(ep, tmp_path):
     from PIL import Image
     lock(ep)
     p = tmp_path/'image.png'
     Image.new('RGB', (320,180), 'gray').save(p)
     for kind, aid in [('image','IMG001'), ('cover','COVER001')]:
-        ep.asset({'kind':kind, 'id':aid, 'file':str(p), 'source':'test',
-                  'rights':'test', 'confirmed_mapping':True,
-                  'scene':'test scene', 'paragraphs':['P001']})
-    assert not ep.s['audio_tasks']
-    assert set(ep.s['assets']) == {'IMG001','COVER001'}
+        with pytest.raises(WorkflowError):
+            ep.asset({'kind':kind, 'id':aid, 'file':str(p), 'source':'test',
+                      'rights':'test', 'confirmed_mapping':True,
+                      'scene':'test scene', 'paragraphs':['P001']})
+    assert not ep.s['audio_tasks'] and not ep.s['assets']

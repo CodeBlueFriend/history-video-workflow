@@ -1,0 +1,81 @@
+{
+  "at": "2026-11-03T16:21:27.888255+00:00",
+  "direct_cli": "PASS; refresh mocked to raise if called",
+  "targeted_tests": {
+    "passed": 82
+  },
+  "keyword_cli": {
+    "status": "NO_ELIGIBLE_KEYWORDS",
+    "cards": 0,
+    "report_id": "REPORT-8b85a55955d74660",
+    "coverage": [
+      {
+        "source_id": "baidu_realtime",
+        "platform": "百度",
+        "requested": true,
+        "snapshot_id": "SNAP-1719f8b14eb7cbd18f7c22bd",
+        "attempted_at": "2026-11-03T16:21:18.243399+00:00",
+        "status": "SUCCESS",
+        "response_raw": {
+          "path": "01_选题库/热点中心/production/00_原始快照/7b788d0cb1c62ecfdc9cf09de05f39de6b79e88548b5a44742ae787c23650b07.json",
+          "sha256": "7b788d0cb1c62ecfdc9cf09de05f39de6b79e88548b5a44742ae787c23650b07",
+          "secrets_removed": true
+        }
+      },
+      {
+        "source_id": "douyin_hot_words",
+        "platform": "抖音",
+        "requested": false,
+        "snapshot_id": null,
+        "status": "NOT_CONFIGURED",
+        "reason": "未启用或缺少已实现适配器；未发送请求"
+      },
+      {
+        "source_id": "weibo_hot",
+        "platform": "微博",
+        "requested": false,
+        "snapshot_id": null,
+        "status": "NOT_CONFIGURED",
+        "reason": "未启用或缺少已实现适配器；未发送请求"
+      }
+    ],
+    "app_requests": 0,
+    "app_results": [
+      {
+        "platform": "douyin",
+        "route": "board",
+        "status": "FAILED",
+        "reason": "真实只读能力测试20秒超时",
+        "requested": false,
+        "cache": true
+      },
+      {
+        "platform": "douyin",
+        "route": "vertical",
+        "status": "FAILED",
+        "reason": "真实只读能力测试20秒超时",
+        "requested": false,
+        "cache": true
+      },
+      {
+        "platform": "weibo",
+        "route": "board",
+        "status": "FAILED",
+        "reason": "真实只读能力测试20秒超时",
+        "requested": false,
+        "cache": true
+      },
+      {
+        "platform": "weibo",
+        "route": "vertical",
+        "status": "FAILED",
+        "reason": "真实只读能力测试20秒超时",
+        "requested": false,
+        "cache": true
+      }
+    ]
+  },
+  "protected_files": 21,
+  "protected_files_unchanged": true,
+  "test_kind": "temporary fixtures plus real keyword CLI; not full live platform acceptance"
+}

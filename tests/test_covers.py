@@ -4,7 +4,7 @@ from history_workflow.covers import DEFAULTS, config, validate, refresh_plan, de
 from history_workflow.budget import DEFAULTS as BUDGET, preflight
 
 
-def test_new_episode_snapshots_four_cover_layouts(tmp_path):
+def test_new_episode_snapshots_five_cover_layouts(tmp_path):
     initialize(tmp_path)
     name = new_episode(tmp_path, '封面规格继承')['episode']
     e = Episode(tmp_path, name)
@@ -34,7 +34,7 @@ def test_cover_pixel_validation_rejects_other_layout():
 def test_budget_uses_declared_cover_layout_count():
     state = {'episode':'预算', 'script':{'text':'字'*3600}, 'cover_plan':DEFAULTS}
     result = preflight(state, BUDGET)
-    assert result['workload']['covers'] == 4
+    assert result['workload']['covers'] == 5
 
 
 def test_existing_episode_refresh_is_explicit_and_preserves_old_assets(tmp_path):
@@ -53,7 +53,7 @@ def test_existing_episode_refresh_is_explicit_and_preserves_old_assets(tmp_path)
     e = Episode(tmp_path, e.s['episode'])
     assert len(e.s['cover_plan']['targets']) == 2
     result = refresh_plan(e)
-    assert result['changed'] and result['delivery']['required_count'] == 4
+    assert result['changed'] and result['delivery']['required_count'] == 5
     assert e.s['cover_plan_history'][-1]['plan'] == old
     assert result['delivery']['targets']['PORTRAIT_3_4']['ready']
     assert result['delivery']['targets']['PORTRAIT_3_4']['label'] == '通用竖屏封面3:4'
@@ -68,3 +68,12 @@ def test_cover_status_does_not_claim_new_layout_from_old_or_stale_covers():
         'wrong':{'kind':'cover','cover_target':'DOUYIN_LANDSCAPE','review':True,'width':1080,'height':1440},
         'stale':{'kind':'cover','cover_target':'DOUYIN_LANDSCAPE','review':True,'width':1440,'height':1080,'stale':True}}}
     assert delivery_status(state)['ready_count'] == 0
+
+
+def test_ximalaya_requires_square_and_strict_file_limit():
+    assert validate(DEFAULTS, 'XIMALAYA', 1080, 1080, 9999999)['size_verified']
+    for size in (None, 0, 10000000, 10000001):
+        with pytest.raises(WorkflowError):
+            validate(DEFAULTS, 'XIMALAYA', 1080, 1080, size)
+    with pytest.raises(WorkflowError):
+        validate(DEFAULTS, 'XIMALAYA', 1080, 1440, 1000)

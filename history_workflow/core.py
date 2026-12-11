@@ -147,9 +147,18 @@ def new_episode(root, title, minimum=None, maximum=None, brief=None, story=None,
     minimum=visual_policy['duration_seconds']['minimum'] if minimum is None else minimum
     maximum=visual_policy['duration_seconds']['maximum'] if maximum is None else maximum
     require(0 < minimum <= maximum and math.isfinite(maximum), '时长区间无效')
-    require(maximum<=3600 or production_kind=='SAMPLE', '正式视频时长上限为60分钟')
+    require(production_kind == 'SAMPLE' or 900 <= minimum <= maximum <= 3600, '正式视频须为15—60分钟（900—3600秒）；短样片请明确 SAMPLE')
     require((root / '00_项目配置/工作台配置.json').exists(), '请先 init')
     with exclusive(root):
+        if brief:
+            for existing in root.glob('EP*/00_项目记录/工作台状态.json'):
+                old = read(existing); prior = old.get('creative_brief', {})
+                if prior.get('batch_id') == brief.get('batch_id') and prior.get('selected', {}).get('id') == brief.get('selected', {}).get('id'):
+                    return {'episode': old['episode'], 'path': str(existing.parent.parent), 'reused': True}
+        if brief and brief.get('selected', {}).get('case_id') and production_kind != 'SAMPLE':
+            for existing in root.glob('EP*/00_项目记录/工作台状态.json'):
+                old = read(existing)
+                require(old.get('production_kind') == 'SAMPLE' or old.get('creative_brief', {}).get('selected', {}).get('case_id') != brief['selected']['case_id'], '同案已占用')
         if story is None and brief is not None:
             story = brief.get('selected', {}).get('story')
         story_check = None
@@ -169,6 +178,19 @@ def new_episode(root, title, minimum=None, maximum=None, brief=None, story=None,
         state = {'schema': 5, 'episode': name, 'title': title, 'revision': 0, 'status': 'NEW', 'range': [minimum, maximum], 'sources': {}, 'claims': {}, 'timeline': [], 'disputes': [], 'outline': '', 'script': None, 'reviews': {}, 'issues': {}, 'lock': None, 'estimate': None, 'audio_tasks': [], 'assets': {}, 'plan': None, 'documents': [], 'handoff': None, 'export': None, 'accepted': None, 'events': []}
         if brief is not None:
             state['creative_brief'] = copy.deepcopy(brief)
+        state['workflow_version'] = 6
+        from .directions import enabled as v8_enabled
+        if v8_enabled(root) and production_kind != 'SAMPLE':
+            from .narration import PROFILE
+            state['workflow_version'] = 8
+            state['timing_contract_version'] = 1
+            state['narration_profile'] = copy.deepcopy(PROFILE)
+            from .minimax import config as minimax_config
+            state['minimax_config_snapshot'] = minimax_config(root)
+            selected = (brief or {}).get('selected', {})
+            state['story_direction'] = selected.get('story_direction', 'LEGACY_UNCLASSIFIED')
+            state['story_subtype'] = selected.get('story_subtype')
+        state['efficiency_policy'] = {'version': 1, 'export_profile_required': True}
         state['production_kind'] = production_kind
         state['visual_policy'] = copy.deepcopy(visual_policy)
         if story is not None:
@@ -179,9 +201,22 @@ def new_episode(root, title, minimum=None, maximum=None, brief=None, story=None,
         state['cover_plan'] = cover_config(root)
         from .writing import config as writing_config
         state['writing_rules'] = writing_config(root)
+        if state.get('timing_contract_version'):
+            from .timing import policy
+            state['timing_policy'] = policy(state)
         write(staging / '00_项目记录/工作台状态.json', state)
         staging.rename(target)
-    return {'episode': name, 'path': str(target), 'storyline_check': story_check or {'status': 'MISSING_PROFILE'}}
+    result = {'episode': name, 'path': str(target), 'storyline_check': story_check or {'status': 'MISSING_PROFILE'}}
+    from .coordinator import activate
+    from .layout import ensure_episode_layout
+    with exclusive(root):
+        activate(root, name, preserve_topic_session=True)
+        if read(root / '00_项目配置/工作台配置.json').get('output_dir'):
+            try:
+                result['layout'] = ensure_episode_layout(Episode(root, name))
+            except (OSError, WorkflowError) as exc:
+                result.update(pending=['ensure-layout'], error=str(exc))
+    return result
 
 
 def duration(path, video=False):
@@ -232,6 +267,10 @@ class Episode:
         self.s.setdefault('stage_reviews', {})
 
     def save(self, action):
+        # Old state strings are compatibility views; retain explicit user escalation.
+        from .workflow import project_status
+        if self.s.get('status') != 'BLOCKED_USER_DECISION':
+            self.s['status'] = project_status(self)
         self.s['revision'] += 1
         self.s['events'].append({'time': now(), 'action': action, 'revision': self.s['revision']})
         # The authoritative state is a single atomic file. Orphaned snapshots are harmless.
@@ -247,9 +286,13 @@ class Episode:
             payload['storyline'] = self.s['storyline']
         if 'writing_rules' in self.s:
             payload['writing_rules'] = self.s['writing_rules']
+        for key in ('narration_profile', 'story_direction', 'story_subtype', 'chapter_budget', 'paragraph_evidence'):
+            if key in self.s: payload[key] = self.s[key]
         return digest(payload)
 
     def require_locked(self):
+        from .timing import enabled, validate_current
+        if enabled(self.s): validate_current(self)
         require(self.s['lock'] and self.s['lock']['input_hash'] == self.signature(), '需要当前资料与文稿通过审核并锁稿')
         require(self.s['estimate'] and self.s['estimate'].get('in_range') and self.s['estimate'].get('input_hash') == self.signature(), '当前时长估算未达标')
         require(self.s['lock'].get('stage_reviews_hash', digest(self.s['stage_reviews'])) == digest(self.s['stage_reviews']), '前置审核在锁稿后变化，需要重新锁稿')
@@ -257,6 +300,10 @@ class Episode:
 
     def invalidate(self, kind):
         self.s['handoff'] = self.s['export'] = self.s['accepted'] = None
+        if kind in ('script', 'evidence', 'audio'):
+            self.s['audio_acceptance'] = None
+        if kind in ('script', 'evidence'):
+            self.s['formal_audio_task'] = None
         if kind in ('script', 'evidence'):
             self.s['lock'] = None
             self.s['reviews'] = {}
@@ -297,6 +344,10 @@ class Episode:
             require(isinstance(data, str) and data.strip(), '大纲不能为空')
             self.s['outline'] = data
         elif kind == 'script':
+            if self.s.get('production_kind') != 'SAMPLE':
+                from .workflow import writer_ready
+                writer_ready(self)
+                require(all(r.get('reviewer') != data.get('author') for r in self.s['stage_reviews'].values()), '正式作者不能冒充前置独立审核人')
             for key in ('text', 'author'):
                 require(data.get(key), f'文稿缺少 {key}')
             paragraphs = [p.strip() for p in re.split(r'\n\s*\n', data['text']) if p.strip()]
@@ -317,7 +368,20 @@ class Episode:
         keys = ('sources', 'claims', 'timeline', 'disputes')
         if role == 'outline':
             keys += ('outline',)
-        payload = {k:self.s[k] for k in keys}
+            if self.s.get('timing_contract_version'): keys += ('chapter_budget',)
+        payload = {k:self.s.get(k) for k in keys}
+        # Claim-to-paragraph links are draft-dependent and are reviewed with
+        # the script. Including them in the pre-writing evidence signature
+        # creates a circular gate: a script revision renumbers paragraphs,
+        # invalidates evidence/outline approval, and then prevents the revised
+        # script from being imported. Keep pre-writing approval bound to the
+        # claim text and provenance, while full-script review binds paragraph
+        # locations and their evidence map.
+        if 'claims' in payload and isinstance(payload['claims'], dict):
+            payload['claims'] = {
+                cid: {key:value for key,value in claim.items() if key != 'paragraphs'}
+                for cid, claim in payload['claims'].items()
+            }
         if 'creative_brief' in self.s:
             payload['creative_brief'] = self.s['creative_brief']
         if 'storyline' in self.s:
@@ -333,6 +397,9 @@ class Episode:
         packet['creative_brief'] = self.s.get('creative_brief', {})
         packet['storyline'] = self.s.get('storyline')
         packet['writing_rules'] = self.s.get('writing_rules', {})
+        packet['narration_profile'] = self.s.get('narration_profile')
+        packet['paragraph_evidence'] = self.s.get('paragraph_evidence')
+        packet['chapter_budget'] = self.s.get('chapter_budget')
         packet.update(role=role, input_hash=self.stage_signature(role), instruction='只审核资料可追溯性、主张边界或提纲结构；不对尚未生成的稿件评分。')
         path = self.path / f'03_审核记录/独立任务/{role}_前置_{packet["input_hash"][:12]}.json'
         write(path, packet)
@@ -346,6 +413,8 @@ class Episode:
         require(self.s['sources'] and self.s['claims'], '缺少来源或主张')
         if role == 'outline':
             require(self.s['outline'], '缺少提纲')
+            if self.s.get('timing_contract_version'):
+                require((self.s.get('chapter_budget') or {}).get('outline_hash') == digest(self.s['outline']), '缺少当前章节预算')
             prior = self.s['stage_reviews'].get('evidence', {})
             require(prior.get('conclusion')=='PASS' and prior.get('input_hash')==self.stage_signature('evidence'), '须先完成当前资料审核')
         self.s['stage_reviews'][role] = data
@@ -358,11 +427,16 @@ class Episode:
         packet['creative_brief'] = self.s.get('creative_brief', {})
         packet['storyline'] = self.s.get('storyline')
         packet['writing_rules'] = self.s.get('writing_rules', {})
+        packet['narration_profile'] = self.s.get('narration_profile')
+        packet['paragraph_evidence'] = self.s.get('paragraph_evidence')
+        packet['chapter_budget'] = self.s.get('chapter_budget')
         path = self.path / f'03_审核记录/独立任务/{role}_{self.signature()[:12]}.json'
         write(path, packet)
         return {'packet': str(path), 'input_hash': self.signature()}
 
     def review(self, data):
+        if self.s.get('narration_profile'):
+            require(data.get('narration_profile_hash') == digest(self.s['narration_profile']) and data.get('narration_evidence'), '说书审核需绑定规则与实际段落依据')
         require(self.s['script'], '尚无文稿')
         require(data.get('role') in ROLES and data.get('input_hash') == self.signature(), '审核角色或输入版本不匹配')
         require(data.get('reviewer') and data['reviewer'] != self.s['script']['author'], '审稿人与作者必须分离')
@@ -410,6 +484,8 @@ class Episode:
         return self.save('问题复审 ' + data['id'])
 
     def timing(self, config):
+        from .timing import enabled, measure_estimate
+        if enabled(self.s): return measure_estimate(self)
         require(self.s['script'], '尚无文稿')
         result = estimate(self.s['script']['text'], config)
         if config.get('sample_file'):
@@ -430,6 +506,12 @@ class Episode:
     def blockers(self):
         errors = []
         s = self.s
+        if s.get('timing_contract_version'):
+            from .timing import validate_current
+            from .narration import validate_map
+            for validator in (validate_current, validate_map):
+                try: validator(self)
+                except WorkflowError as exc: errors.append(str(exc))
         if not s['script'] or not s['outline'] or not s['sources'] or not s['claims']:
             errors.append('缺少文稿、大纲、来源或主张')
         for c in s['claims'].values():
@@ -444,6 +526,16 @@ class Episode:
             if role in ('evidence', 'outline'):
                 stage = s['stage_reviews'].get(role, {})
                 if stage.get('input_hash') == self.stage_signature(role) and stage.get('conclusion') == 'PASS':
+                    continue
+                waiver = s.get('stage_review_waiver') or {}
+                if (waiver.get('authorized_by') == 'USER'
+                        and waiver.get('authorization_text')
+                        and waiver.get('reason')
+                        and waiver.get('evidence_signature') == self.stage_signature('evidence')
+                        and waiver.get('outline_signature') == self.stage_signature('outline')):
+                    continue
+                if s.get('production_kind') != 'SAMPLE':
+                    errors.append(role + ' 缺少当前前置审核')
                     continue
             r = s['reviews'].get(role, {})
             if r.get('input_hash') != self.signature() or r.get('conclusion') != 'PASS' or sum(x['score'] for x in r.get('scores', {}).values()) < 85:
@@ -465,13 +557,33 @@ class Episode:
             ensure_distinct(check(self.root, self.s['storyline'], exclude_episode=self.s['episode']))
         errors = self.blockers()
         require(not errors, '锁稿阻断：' + '；'.join(errors))
-        self.s['lock'] = {'input_hash': self.signature(), 'script_hash': digest(self.s['script']), 'time': now(), 'reviews_hash': digest(self.s['reviews']), 'issues_hash': digest(self.s['issues']), 'stage_reviews_hash': digest(self.s['stage_reviews'])}
-        self.s['status'] = 'SCRIPT_LOCKED'
-        write(self.path / '02_故事文稿/口播定稿.txt', self.s['script']['text'])
-        self.save('锁稿')
-        result = dict(self.document('PLAN'))
-        from .publishing import save_package
-        result['publication_package'] = save_package(self)
+        current = self.s.get('lock')
+        if not current or current.get('input_hash') != self.signature() or current.get('reviews_hash') != digest(self.s['reviews']) or current.get('issues_hash') != digest(self.s['issues']) or current.get('stage_reviews_hash') != digest(self.s['stage_reviews']):
+            self.s['lock'] = {'input_hash': self.signature(), 'script_hash': digest(self.s['script']), 'time': now(), 'reviews_hash': digest(self.s['reviews']), 'issues_hash': digest(self.s['issues']), 'stage_reviews_hash': digest(self.s['stage_reviews'])}
+            write(self.path / '02_故事文稿/口播定稿.txt', self.s['script']['text'])
+            self.save('锁稿')
+        result = {'completed': ['lock'], 'pending': [], 'failed': [], 'resume_action': 'lock'}
+        steps = ['document', 'publication_package', 'minimax']
+        for index, step in enumerate(steps):
+            try:
+                if step == 'document':
+                    existing = next((d for d in reversed(self.s['documents']) if d['stage'] == 'PLAN' and d['input_hash'] == self.production_hash()), None)
+                    if existing:
+                        for item in existing['files']: self.verify_file(item)
+                    result[step] = existing or self.document('PLAN')
+                elif step == 'publication_package':
+                    from .publishing import save_package
+                    result[step] = save_package(self)
+                else:
+                    from .minimax import package
+                    result[step] = package(self)
+                result['completed'].append(step)
+            except (WorkflowError, OSError, ImportError) as exc:
+                result['failed'].append({'step': step, 'error': str(exc)})
+                result['pending'] = steps[index:]
+                break
+        self.s['lock_operation'] = result
+        self.save('锁稿后交付回执；可重试未完成步骤')
         return result
 
     def copy_asset(self, source, category):
@@ -536,8 +648,14 @@ class Episode:
         return {'tasks': len(tasks), 'folder': str(folder)}
 
     def asset(self, data):
+        if data.get('source_document') and data.get('kind') in ('image','cover'):
+            from .library import assert_public_image
+            assert_public_image(self.root,data['source_document'])
         self.require_locked()
         kind = data.get('kind')
+        if kind in ('image', 'cover'):
+            from .workflow import require_audio
+            require_audio(self)
         require(kind in ('audio', 'image', 'cover', 'music', 'sfx'), '未知素材类型')
         prefixes = {'audio': 'A', 'image': 'IMG', 'cover': 'COVER', 'music': 'M', 'sfx': 'FX'}
         require(re.fullmatch(prefixes[kind] + r'\d+', data.get('id', '')), '素材编号不匹配')
@@ -551,10 +669,13 @@ class Episode:
             with Image.open(data['file']) as image:
                 image.verify()
             with Image.open(data['file']) as image:
-                measured = {'width': image.width, 'height': image.height}
+                measured = {'width': image.width, 'height': image.height, 'bytes': Path(data['file']).stat().st_size}
+            if kind == 'cover' and self.s.get('production_kind') != 'SAMPLE':
+                from .publishing import video_title
+                require(data.get('cover_target') and data.get('publication_title') == video_title(self.s), '正式封面须指定比例和当前完整标题')
             if kind == 'cover' and data.get('cover_target'):
                 from .covers import validate, config as cover_config
-                measured['cover_validation'] = validate(self.s.get('cover_plan') or cover_config(self.root), data['cover_target'], measured['width'], measured['height'])
+                measured['cover_validation'] = validate(self.s.get('cover_plan') or cover_config(self.root), data['cover_target'], measured['width'], measured['height'], Path(data['file']).stat().st_size)
             if kind == 'image':
                 require(data.get('scene') and data.get('paragraphs'), '图片需关联单一代表场景和段落')
                 require(set(data['paragraphs']) <= {p['id'] for p in self.s['script']['paragraphs']}, '图片引用未知段落')
@@ -574,6 +695,19 @@ class Episode:
         require(data.get('sha256') == a['sha256'] and data.get('reviewer') and data.get('evidence'), '素材审核缺少版本、审核人或依据')
         checks = {'audio': ('no_omission', 'no_repeat', 'no_truncation', 'voice_preserved'), 'image': ('identity', 'era', 'safe_motion', 'subtitle_space'), 'cover': ('consistency', 'readability', 'identity', 'rights'), 'music': ('rights', 'audibility'), 'sfx': ('rights', 'audibility')}[a['kind']]
         require(all(data.get('checks', {}).get(k) is True for k in checks), '素材审核检查未全部通过')
+        self.verify_file(a)
+        if a['kind'] == 'audio' and self.s.get('production_kind') != 'SAMPLE':
+            from .intake import decode
+            measurement = decode(inside(self.path, a['path']))
+            require(abs(measurement['seconds'] - a['seconds']) < 0.01, '音频记录与实测时长不符')
+            from .quality import validate_audio
+            validate_audio(self, a, data)
+        if a['kind'] in ('image', 'cover'):
+            from .workflow import require_audio
+            require_audio(self)
+            if (self.s.get('visual_policy') or {}).get('image_review', {}).get('required'):
+                from .image_review import validate as validate_image_review
+                validate_image_review(data.get('image_review'), a['sha256'])
         a['review'] = data
         self.s['handoff'] = self.s['export'] = self.s['accepted'] = None
         return self.save('素材审核 ' + data['id'])
@@ -585,8 +719,19 @@ class Episode:
         for task in self.s['audio_tasks']:
             a = self.s['assets'].get(task['id'])
             require(a and not a['stale'] and a['review'] and a.get('script_hash') == self.s['lock']['script_hash'], task['id'] + ' 音频缺失、过期或未试听验收')
+            require(task.get('script_hash') == self.s['lock']['script_hash'], '音频任务对应旧稿')
+            require(a['review'].get('sha256') == a['sha256'], '音频审核哈希过期')
             self.verify_file(a)
+            if self.s.get('production_kind') != 'SAMPLE':
+                from .quality import validate_audio
+                validate_audio(self, a, a['review'])
             total += a['seconds']
+        mapped = {p for t in self.s['audio_tasks'] for p in t['paragraphs']}
+        require(mapped == {p['id'] for p in self.s['script']['paragraphs']}, '音频任务未完整覆盖当前锁稿段落')
+        from .timing import enabled, validate_audio
+        if enabled(self.s):
+            validate_audio(self, total)
+            return total
         expected = self.s['estimate']['audio_seconds']
         tolerance = self.s['estimate']['config'].get('audio_tolerance', 0.05)
         require(isinstance(tolerance, (int,float)) and 0 <= tolerance <= 1, '旁白偏差须在0至1范围')
@@ -598,7 +743,8 @@ class Episode:
         require(path.is_file() and file_hash(path) == a['sha256'], '文件缺失或被改动：' + a['path'])
 
     def set_plan(self, data):
-        self.require_locked()
+        from .workflow import require_audio
+        require_audio(self)
         require(isinstance(data.get('shots'), list) and data['shots'], '需要镜头清单')
         require(data.get('responsible') and isinstance(data.get('transitions'), list), '需要负责人和转场清单')
         ids = set()
@@ -615,6 +761,8 @@ class Episode:
         return self.save('更新镜头与转场计划')
 
     def coverage(self):
+        from .workflow import require_audio
+        require_audio(self)
         end = self.audio_ready()
         plan = self.s['plan']
         require(plan, '缺少镜头计划')
@@ -650,7 +798,11 @@ class Episode:
 
     def production_hash(self):
         payload={k:self.s[k] for k in ('lock', 'estimate', 'audio_tasks', 'assets', 'plan')}
-        if 'visual_policy' in self.s:payload['visual_policy']=self.s['visual_policy']
+        for key in ('visual_policy', 'editing_defaults', 'cover_plan', 'audio_acceptance'):
+            payload[key] = self.s.get(key)
+        if self.s.get('timing_contract_version'):
+            from .timing import projection_hash
+            payload.update(timing=self.s.get('estimate'), projection_hash=projection_hash(self.s), visual_mode=self.s.get('active_visual_mode'), player_variant=self.s.get('player_variant'))
         return digest(payload)
 
     def document(self, stage):
@@ -663,10 +815,14 @@ class Episode:
         if stage in ('EXECUTED', 'FINAL'):
             require(self.s['export'], '尚未登记实际导出')
         from .documents import generate
+        existing = next((d for d in reversed(self.s['documents']) if d['stage'] == stage and d['input_hash'] == self.production_hash()), None)
+        if existing:
+            for item in existing['files']:
+                self.verify_file(item)
+            return {**existing, 'reused': True}
         version = len(self.s['documents']) + 1
         folder = self.path / f'05_AI剪辑交接包/剪辑文档/历史版本/v{version:03d}_{stage}_{uuid.uuid4().hex[:8]}'
         folder.mkdir(parents=True, exist_ok=False)
-        self.s['editing_defaults'] = read(self.root / '00_项目配置/剪辑规则配置.json')
         files = generate(folder, self.s, stage, version)
         record = {'version': version, 'stage': stage, 'input_hash': self.production_hash(), 'files': [{'path': str(p.relative_to(self.path)), 'sha256': file_hash(p)} for p in files], 'time': now()}
         self.s['documents'].append(record)
@@ -709,6 +865,14 @@ class Episode:
             from .publishing import check_package
             for artifact in check_package(self)['files']:
                 files[artifact['path']] = artifact['sha256']
+        from .quality import binding
+        current_binding = binding(self)
+        for record in self.s.get('quality_evidence', []):
+            if record.get('input_hashes') == current_binding:
+                linked = [record['evidence_locator'], *record.get('artifacts', {}).values()]
+                for artifact in linked:
+                    self.verify_file(artifact)
+                    files[artifact['path']] = artifact['sha256']
         require(files, '本集尚无可交付的生产资料')
         parent = inside(output, self.s['episode'])
         parent.mkdir(parents=True, exist_ok=True)
@@ -728,7 +892,14 @@ class Episode:
         except Exception:
             shutil.rmtree(staging)
             raise
-        return {'directory': str(target), 'files': len(files), 'status': self.s['status']}
+        from .delivery import stable_export, readiness
+        result = {'directory': str(target), 'files': len(files), 'status': self.s['status']}
+        try:
+            result['stable'] = stable_export(self, files)
+        except (WorkflowError, OSError) as exc:
+            result.update(completed=['history_delivery'], pending=['stable_export'], error=str(exc), resume_action='deliver')
+        result['readiness'] = readiness(self)
+        return result
 
     def handoff(self):
         self.coverage()
@@ -736,20 +907,30 @@ class Episode:
         require(caps_path.exists(), '剪辑工具尚未选择并完成能力核验')
         caps = read(caps_path)
         validate_caps(caps)
-        covers = [a for a in self.s['assets'].values() if a['kind']=='cover' and not a['stale'] and a['review']]
-        require(covers, '缺少已独立审核封面')
+        from .workflow import require_covers
+        require_covers(self)
         for a in self.s['assets'].values():
             if not a['stale']:
                 self.verify_file(a)
+        existing = self.s.get('handoff')
+        if existing and existing.get('input_hash') == self.production_hash() and existing.get('archive'):
+            archive = Path(existing['archive'])
+            require(archive.is_file() and file_hash(archive) == existing['archive_sha256'], '历史交接归档缺失或被修改，需核对后重新交接')
+            return {'archive': str(archive), 'reused': True, 'state': self.s['status']}
         doc = self.document('HANDOFF')
-        self.s['handoff'] = {'input_hash': self.production_hash(), 'document': doc['version'], 'tool': caps, 'time': now()}
-        self.s['status'] = 'WAITING_AI_EDIT'
-        self.save('冻结通用剪辑交接版')
+        if not existing or existing.get('input_hash') != self.production_hash():
+            self.s['handoff'] = {'input_hash': self.production_hash(), 'document': doc['version'], 'tool': caps, 'time': now()}
+            self.save('冻结通用剪辑交接版')
         # Copy complete episode with relative paths; no custom editor format is claimed.
         folder = self.root / '交接归档'
         folder.mkdir(exist_ok=True)
         base = folder / f'{self.s["episode"]}_r{self.s["revision"]:05d}'
-        archive = shutil.make_archive(str(base), 'zip', self.path)
+        try:
+            archive = shutil.make_archive(str(base), 'zip', self.path)
+        except OSError as exc:
+            return {'completed': ['freeze_handoff'], 'pending': ['archive'], 'failed': [str(exc)], 'resume_action': 'handoff'}
+        self.s['handoff'].update(archive=archive, archive_sha256=file_hash(archive))
+        self.save('完成交接归档回执')
         return {'archive': archive, 'state': self.s['status'], 'format': '普通文件包，需人工导入；不是剪辑软件工程'}
 
     def register_export(self, data):
@@ -759,8 +940,16 @@ class Episode:
             self.verify_file(artifact)
         require(data.get('settings') and data.get('executed_by'), '需回填实际工具设置与执行人')
         require(data.get('project_file') or data.get('project_url'), '需归档可编辑工程或云工程链接')
+        if self.s.get('efficiency_policy', {}).get('export_profile_required') is True:
+            from .rendering import validate_export
+            validate_export(self, data)
         measured = duration(data['file'], video=True)
+        if self.s.get('timing_contract_version'):
+            require(self.s['range'][0] <= measured <= self.s['range'][1], '实际导出时长超出冻结目标')
         video = self.copy_asset(data['file'], '导出原件')
+        if self.s.get('efficiency_policy', {}).get('export_profile_required') is True:
+            from .rendering import complete
+            complete(self, data, video)
         project = self.copy_asset(data['project_file'], '工程原件') if data.get('project_file') else None
         self.s['export'] = {**{k:v for k,v in data.items() if k not in ('file','project_file')}, 'video': video, 'project': project, 'seconds': measured, 'input_hash': self.production_hash()}
         self.s['accepted'] = None
@@ -770,6 +959,11 @@ class Episode:
 
     def accept(self, data):
         self.coverage()
+        from .workflow import require_covers
+        require_covers(self)
+        if self.s.get('production_kind') != 'SAMPLE':
+            from .quality import validate_final
+            validate_final(self, data)
         export = self.s['export']
         require(export and export['input_hash'] == self.production_hash(), '缺少当前版本成片')
         self.verify_file(export['video'])
@@ -781,7 +975,7 @@ class Episode:
             self.verify_file(artifact)
         require(self.s['range'][0] <= export['seconds'] <= self.s['range'][1], '成片实测时长不达标')
         require(data.get('execution_matches_document') is True, '实际执行设置与文档尚未核对')
-        self.s['accepted'] = {**data, 'time': now()}
+        self.s['accepted'] = {**data, 'input_hash': self.production_hash(), 'time': now()}
         self.document('FINAL')
         self.s['status'] = 'FINAL_ACCEPTED'
         result=self.save('成片复审及文档定版')

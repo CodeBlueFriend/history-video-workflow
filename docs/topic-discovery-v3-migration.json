@@ -1,0 +1,24 @@
+{
+  "version": "account-radar-v3",
+  "at": "2026-11-03T15:59:17.226998+00:00",
+  "report_id": "REPORT-ac174fb936224725",
+  "eligible_cards": 0,
+  "legacy_records": 50,
+  "preserved_hashes": {
+    "keywords": "8dbd73a3a7ed86d33cd99af1254aa19735623c47d9783d3ed325a5a36cc4bd1a",
+    "observations": "55575a870776333b5f81387da53b7f8ac6db68dc19ee74dfd20c0e49e852dd3b",
+    "snapshots": "ef9f59aa03cf8ca2ce91d9986c67b7b89932e039c0f7de05ab89651b02f4dbe4",
+    "favorites": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "episode_states_unchanged": 8,
+  "config_backup": "/Users/liming/Documents/ChatGPT/长视频历史故事/production/00_项目配置/配置历史/热门词条雷达_V3迁移前.json",
+  "default_mode": "direct_topic",
+  "capability_receipts": {
+    "path": "01_选题库/热点中心/production/00_原始快照/6a5c143f6a3ae8224372b11cce22fe9e6e4f13c79d6e19284fb27053e04b8879.json",
+    "sha256": "6a5c143f6a3ae8224372b11cce22fe9e6e4f13c79d6e19284fb27053e04b8879",
+    "secrets_removed": true
+  },
+  "platform_status": "抖音/微博榜单和垂直检索共4次真实测试均超时；未接通",
+  "live_AB_validation": "NOT_COMPLETED",
+  "classification_gold_set": "NOT_COMPLETED"
+}

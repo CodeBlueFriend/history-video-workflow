@@ -18,8 +18,8 @@ def item(**kw):
             'keywords':['张居正'], 'evidence':'合成测试，非真实热门标签', **kw}
 
 def test_snapshot_covers_all_ten_platforms_and_preserves_failures(tmp_path):
-    data=snapshot(); data['retrieved_at']=datetime.now(timezone.utc).isoformat()
-    a=import_snapshot(tmp_path,data); import_snapshot(tmp_path,data)
+    data=snapshot()
+    a=import_snapshot(tmp_path,data,CLOCK); import_snapshot(tmp_path,data,CLOCK)
     assert len(list((tmp_path/'02_公共素材库/平台热点库/历史快照').glob('*.json')))==2
     assert read(a['saved'])['platforms']['ALIPAY']['status']=='NOT_FOUND'
     data['platforms'].pop('ALIPAY')
@@ -59,6 +59,6 @@ def test_library_update_invalidates_package_and_text_is_merged(tmp_path):
     assert (folder/'发布资料汇总.md').exists()
     assert not list(folder.glob('*_发布文案.txt'))
     assert len(build(e)['platforms'])==10
-    data=snapshot(); data['retrieved_at']=datetime.now(timezone.utc).isoformat()
-    import_snapshot(tmp_path,data)
+    data=snapshot()
+    import_snapshot(tmp_path,data,CLOCK)
     with pytest.raises(WorkflowError,match='过期'):check_package(e)

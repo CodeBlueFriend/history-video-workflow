@@ -1,0 +1,2217 @@
+{
+  "schema_version": 1,
+  "release": "2026-11-10-v1",
+  "built_on": "2026-11-10",
+  "cases": [
+    {
+      "case_id": "CASE-YANG-NAIWU",
+      "seed_id": "F01",
+      "title": "杨乃武与葛毕氏案",
+      "aliases": [
+        "杨乃武与小白菜",
+        "杨乃武案",
+        "余杭冤案"
+      ],
+      "era": "晚清",
+      "period": "同治十二年（1873）至光绪三年（1877）",
+      "region": "浙江余杭、杭州、北京",
+      "case_type": "地方命案复审",
+      "evidence_grade": "DOCUMENTED_CASE",
+      "overview": "余杭葛品连病故。地方初验判断服毒，后续审理将妻子葛毕氏及前房东杨乃武列作谋毒被告。家属上控，案卷、人证和尸棺最终提京，刑部复验改变了死因判断。",
+      "outcome": "刑部复验结论认定葛品连无毒、因病死亡，推翻原谋毒定拟。定案奏折另列当事人及承办者的处置，不能简化成对所有原指控及附带事项一律无责。",
+      "open_questions": [
+        "原档案影像和对应档号如何取得？现用奏折为电子转录。",
+        "涉及海会寺复验日期时，应把阴历文书日期与公历报道分别核对。复验时间与上谕时间并非同一事件。",
+        "葛品连的现代医学死因无从由奏折直接推出。家属、媒体和官员的推动作用及影响程度需分开取证。"
+      ],
+      "narrative_hook": "为什么前几次复审没能改判，提京之后，一份复验结论却改变了全案？",
+      "length_note": "案卷链较完整，可研究长篇。县验、家属上控、刑部提京、复验和责任处置须各有独立材料；完成档案核读前不承诺达到30分钟以上。",
+      "people": [
+        {
+          "name": "葛品连",
+          "role": "死者",
+          "note": "余杭豆腐铺帮工，死因须区分初验与复验。"
+        },
+        {
+          "name": "葛毕氏",
+          "role": "死者妻子、原案被告",
+          "note": "通俗称小白菜。奏折所载的指控、口供和认定须分层。"
+        },
+        {
+          "name": "杨乃武",
+          "role": "原案被告",
+          "note": "原为举人，曾是葛家房东。"
+        },
+        {
+          "name": "刘锡彤",
+          "role": "余杭知县",
+          "note": "主持最初检验并作审报，复验后被革职。"
+        },
+        {
+          "name": "杨詹氏",
+          "role": "杨乃武妻、申诉方",
+          "note": "都察院奏折所载遣抱告上控的一方。"
+        },
+        {
+          "name": "叶杨氏",
+          "role": "杨乃武姐姐、申诉方",
+          "note": "上控奏折载其曾遣抱告赴都察院。"
+        },
+        {
+          "name": "皂保等",
+          "role": "刑部定案奏报者",
+          "note": "定案奏折开头列刑部尚书皂保等。"
+        }
+      ],
+      "events": [
+        {
+          "when": "同治十二年十月",
+          "event": "葛品连发病身亡，县署验尸并按服毒调查。",
+          "claim_ids": [
+            "C01",
+            "C02"
+          ]
+        },
+        {
+          "when": "同治十三年九月",
+          "event": "都察院奏折记下杨家上控以及此前发回地方的过程。",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "when": "光绪二年十二月十六日上谕",
+          "event": "上谕转述刑部复验的病死判断，命续查原勘、处分等问题。",
+          "claim_ids": [
+            "C04"
+          ]
+        },
+        {
+          "when": "光绪三年二月",
+          "event": "刑部定案奏折分析冤案成因并拟定各方处置。",
+          "claim_ids": [
+            "C05",
+            "C06"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S01",
+          "title": "光绪三年二月刑部定案奏摺",
+          "publisher": "维基文库电子转录",
+          "url": "https://zh.wikisource.org/wiki/%E5%85%89%E7%B7%92%E4%B8%89%E5%B9%B4%E4%BA%8C%E6%9C%88%E5%88%91%E9%83%A8%E5%AE%9A%E6%A1%88%E5%A5%8F%E6%91%BA",
+          "locator": "正文起首、十月初七与初九病情、刘锡彤接阅、刑部拟结及各方处置段",
+          "origin_group": "YANG-1877-MEMORIAL",
+          "access": "OPENED_EXCERPT"
+        },
+        {
+          "id": "S02",
+          "title": "同治十三年九月都察院御史广寿等奏折",
+          "publisher": "维基文库电子转录",
+          "url": "https://zh.wikisource.org/wiki/%E5%90%8C%E6%B2%BB%E5%8D%81%E4%B8%89%E5%B9%B4%E4%B9%9D%E6%9C%88%E9%83%BD%E5%AF%9F%E9%99%A2%E5%BE%A1%E5%8F%B2%E5%B9%BF%E5%AF%BF%E7%AD%89%E5%A5%8F%E6%8A%98",
+          "locator": "正文唯一奏报段，姚士法关于上控的陈述",
+          "origin_group": "YANG-1874-MEMORIAL",
+          "access": "OPENED_EXCERPT"
+        },
+        {
+          "id": "S03",
+          "title": "日本当代中国研究2013年度，杨乃武案研究节选",
+          "publisher": "早稻田大学中国研究项目",
+          "url": "https://prj-wiccs.w.waseda.jp/wp/wp-content/uploads/2013/07/jscc2013.pdf",
+          "locator": "PDF检索‘1873年（同治十二年）’及该段之后的案卷与研究史说明",
+          "origin_group": "YANG-MODERN-RESEARCH",
+          "access": "OPENED_EXCERPT"
+        },
+        {
+          "id": "S04",
+          "title": "沈家本关于杨乃武与小白菜案的奏折手稿",
+          "publisher": "中国青年网",
+          "url": "https://news.youth.cn/sh/201601/t20160108_7503470.htm",
+          "locator": "正文关于《钦差查办案件》手稿展出的说明",
+          "origin_group": "YANG-EXHIBIT-REPORT",
+          "access": "OPENED_EXCERPT"
+        }
+      ],
+      "claims": [
+        {
+          "id": "C01",
+          "text": "葛品连在同治十二年于余杭病发身亡。",
+          "certainty": "ATTESTED",
+          "speech_limit": "可讲病发身亡及时代、地名。具体死因作为刑部复验判断，不能推出现代诊断。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "正文第一、二段，同治十二年及十月初九",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S03",
+              "locator": "研究开篇所述1873年案发",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "text": "定案奏折追述县验按服毒立案，刑讯下出现牵连杨乃武的供词。",
+          "certainty": "ATTESTED",
+          "speech_limit": "表述为刑部对原审的追查结论。把谋毒与通奸写成当时指控，不能写成事实。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "刘锡彤接阅及误报服毒、刑求勒供段",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S03",
+              "locator": "研究开篇关于县审与地方复审",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "text": "都察院奏折记载杨詹氏遣姚士法上控，也提到叶杨氏先前赴都察院的申诉。",
+          "certainty": "ATTESTED",
+          "speech_limit": "据文书讲申诉行为。奏折转述的当事人口供不等于相关指控已经查实。",
+          "refs": [
+            {
+              "source_id": "S02",
+              "locator": "‘为请旨事’至‘谨抄原呈’段",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "text": "刑部提尸棺复验，认定葛品连无毒、因病身死。",
+          "certainty": "ATTESTED",
+          "speech_limit": "保留‘刑部复验认为’。上谕转录在奏折首段，不以现代法医标准重作认定。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "起首所引光绪二年十二月十六日上谕",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S03",
+              "locator": "研究开篇概述复验",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "C05",
+          "text": "光绪三年二月定案奏折将冤案与误验、刑逼及各级审理不实联系起来。",
+          "certainty": "ATTESTED",
+          "speech_limit": "可作为刑部定案奏折的责任判断，避免将所有承审者归为同一动机。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "‘是此案刘锡彤’起首的责任总结段",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S04",
+              "locator": "说明另有沈家本手稿展出",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "C06",
+          "text": "定案奏折推翻谋毒定拟，同时对不同当事人列出附带拟处或免议。",
+          "certainty": "ATTESTED",
+          "speech_limit": "只概括本案最终的谋毒结论及另列处置。引用具体刑名须核奏折原件和相应清律。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "‘至杨乃武与葛毕氏’及后续各方拟处、折责赎银段",
+              "stance": "SUPPORTS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-MA-XINYI",
+      "seed_id": "F02",
+      "title": "张汶祥刺马案",
+      "aliases": [
+        "刺马案",
+        "马新贻遇刺案",
+        "张文祥刺马"
+      ],
+      "era": "晚清",
+      "period": "同治九年（1870）遇刺，随后会讯和覆讯",
+      "region": "江宁（今南京）",
+      "case_type": "总督遇刺与清廷复讯",
+      "evidence_grade": "DOCUMENTED_CASE",
+      "overview": "两江总督马新贻阅射后返回署衙，遭张汶祥刺伤，次日死亡。案件经过初讯、会讯和覆讯，后世争议集中在动机与是否有人指使。",
+      "outcome": "《清史稿》记载会讯以个人挟仇、无人指使上奏，覆讯沿用原议，清廷准奏并处死张汶祥。这是档籍所见处理结论，历史动机仍可考。",
+      "open_questions": [
+        "会讯、覆讯原件及同治朝谕旨档号尚待调取。",
+        "具体行刺动机及是否存在主使的传闻，现有资料无法证实。后世文艺改编不得进入案情证据。",
+        "报道与《清史稿》有关箭道方位的表述不宜直接合并。具体公历日期核对后再使用。"
+      ],
+      "narrative_hook": "一个总督在署衙外遇刺，朝廷为什么审了不止一轮，最后却仍留下疑问？",
+      "length_note": "当前材料可支撑中等篇幅研究。要做长篇，应取得各轮奏报或可独立定位的档案，补足问讯过程和结案争议。",
+      "people": [
+        {
+          "name": "马新贻",
+          "role": "遇刺者",
+          "note": "案发时任两江总督。"
+        },
+        {
+          "name": "张汶祥",
+          "role": "行刺者",
+          "note": "据《清史稿》所载。名字别写仅作检索。"
+        },
+        {
+          "name": "魁玉",
+          "role": "报告、初讯方",
+          "note": "《清史稿》载其上报并奉命讯问。"
+        },
+        {
+          "name": "张之万",
+          "role": "会讯方",
+          "note": "会讯结论载入《清史稿》所引狱辞。"
+        },
+        {
+          "name": "郑敦谨、曾国藩",
+          "role": "覆讯方",
+          "note": "复核先前会讯结论，细节待对读清廷原档。"
+        }
+      ],
+      "events": [
+        {
+          "when": "同治九年七月",
+          "event": "马新贻阅射后回署遇刺，翌日死亡。",
+          "claim_ids": [
+            "C01"
+          ]
+        },
+        {
+          "when": "案发后",
+          "event": "魁玉初讯，朝廷再命张之万等会讯。",
+          "claim_ids": [
+            "C02"
+          ]
+        },
+        {
+          "when": "会讯之后",
+          "event": "郑敦谨与曾国藩覆讯，结论仍沿原议。",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "when": "朝廷准奏后",
+          "event": "案件按覆讯意见处理，张汶祥被处死。",
+          "claim_ids": [
+            "C04"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S01",
+          "title": "《清史稿》卷426《马新贻传》",
+          "publisher": "维基文库电子转录",
+          "url": "https://zh.wikisource.org/zh/%E6%B8%85%E5%8F%B2%E7%A8%BF/%E5%8D%B7426",
+          "locator": "马新贻传同治九年七月段，遇刺、初讯、会讯与覆讯均见于该段",
+          "origin_group": "MA-QINGSHIGAO",
+          "access": "OPENED_EXCERPT"
+        },
+        {
+          "id": "S02",
+          "title": "红色菏泽 精品档案⑦｜精品档案背后的“刺马”迷云",
+          "publisher": "菏泽日报，澎湃新闻转载",
+          "url": "https://m.thepaper.cn/baijiahao_19626850",
+          "locator": "篇首结案概述、转入‘扑朔迷离的刺马案’前的案发与谕旨段",
+          "origin_group": "MA-LOCAL-REPORT",
+          "access": "OPENED_EXCERPT"
+        }
+      ],
+      "claims": [
+        {
+          "id": "C01",
+          "text": "史稿记载同治九年马新贻在阅射后返回署衙时遭张汶祥刺伤，翌日死亡。",
+          "certainty": "ATTESTED",
+          "speech_limit": "可用‘阅射后回署’。在取到准确档案前不用争议的具体方位和日期换算。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "‘九年七月’段起首",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "报道有关案发地点、日期及次日死亡段",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "text": "清廷先命魁玉讯问，后命张之万会讯。",
+          "certainty": "ATTESTED",
+          "speech_limit": "明确为《清史稿》叙述。张汶祥供词为何反复仍须问讯原件。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "‘命魁玉署总督’至‘命漕运总督张之万会讯’",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "text": "《清史稿》所转述的会讯报告称个人挟仇、未见他人指使，覆讯维持原议。",
+          "certainty": "ATTESTED",
+          "speech_limit": "用‘会讯报告称’及‘覆讯维持’。不得把官方结论和真实动机合成一件事。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "会讯狱辞及郑敦谨、曾国藩覆讯段",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "报道篇首对结案的概述",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "text": "张汶祥被处死。",
+          "certainty": "ATTESTED",
+          "speech_limit": "口播可概括‘处死’。本集无需复现执行画面或使用未经核对的日期。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "同治九年七月段末",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "报道案发段之后对结案结果的转述",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "C05",
+          "text": "后世主使传闻缺乏本库所列证据的直接支持。",
+          "certainty": "UNVERIFIED",
+          "speech_limit": "只可讲疑问仍在，不点名暗示或宣布某人幕后指使。",
+          "refs": [
+            {
+              "source_id": "S02",
+              "locator": "‘扑朔迷离的刺马案’中所述文艺改编与后世猜测",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-WUTAI",
+      "seed_id": "F03",
+      "title": "苏轼乌台诗案",
+      "aliases": [
+        "乌台诗案",
+        "东坡乌台诗案",
+        "苏东坡诗案"
+      ],
+      "era": "北宋",
+      "period": "元丰二年（1079）起，次年赴黄州",
+      "region": "御史台、大理寺、审刑院、黄州",
+      "case_type": "诗文指控与司法裁断",
+      "evidence_grade": "DOCUMENTED_CASE",
+      "overview": "苏轼因诗文遭弹劾并受到御史台审讯。朱刚对《重编东坡先生外集》卷八十六和通行御史台本文字进行对读，区分司法意见、赦令及宋神宗特责。",
+      "outcome": "按朱刚对文书的分析，大理寺提出遇赦可免，审刑院支持其处理意见。苏轼最终贬黄州来自神宗特责。这一表述保留研究者对制度和文书层次的解释。",
+      "open_questions": [
+        "《重编东坡先生外集》卷八十六的底本文书性质有研究分歧。",
+        "元丰二年办案各阶段的精确日次及身份官衔，应在原始文书和研究的引用页校勘。",
+        "若使用诗作解释案情，要逐首核查哪些实际进入弹劾或审讯，哪些只作后世文学背景。"
+      ],
+      "narrative_hook": "为什么对一桩诗文大案，审讯、拟判与最后的处分各有不同？",
+      "length_note": "卷本对照、审讯、司法意见及黄州后续可形成长篇研究。增加篇幅优先补文书和诗文原文，并明确哪些是结论、哪些是研究解释。",
+      "people": [
+        {
+          "name": "苏轼",
+          "role": "遭弹劾及审讯者",
+          "note": "涉及诗文传播、审理和黄州贬谪。"
+        },
+        {
+          "name": "宋神宗",
+          "role": "最终下旨者",
+          "note": "特责文书与司法机关意见分开讲述。"
+        },
+        {
+          "name": "御史台、大理寺、审刑院",
+          "role": "办案机构",
+          "note": "职能及案件往来按研究和文书分层，不把三者混称为‘审判官’。"
+        }
+      ],
+      "events": [
+        {
+          "when": "元丰二年（1079）",
+          "event": "御史台围绕诗文指控审讯苏轼。",
+          "claim_ids": [
+            "C01"
+          ]
+        },
+        {
+          "when": "审讯结束后的拟判与复核阶段",
+          "event": "大理寺对定拟和赦令提出处理意见，审刑院再作复核。",
+          "claim_ids": [
+            "C02",
+            "C03"
+          ]
+        },
+        {
+          "when": "最终裁断",
+          "event": "文书中的特责与黄州安置对应，司法拟断及皇帝最后处分应分别解释。",
+          "claim_ids": [
+            "C04"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S01",
+          "title": "朱刚，《“乌台诗案”的审与判——从审刑院本〈乌台诗案〉说起》",
+          "publisher": "北京大学学报原刊，中国人民大学复印报刊资料转载",
+          "url": "https://www.rdfybk.com/qw/DownPdf?id=690395",
+          "locator": "《诗案》的文本、司法程序、结果三节，尤看‘特责’与所录敕牒文字",
+          "origin_group": "WUTAI-ZHU-GANG",
+          "access": "OPENED_EXCERPT"
+        },
+        {
+          "id": "S02",
+          "title": "张徵羽，《乌台诗案与黄州词》",
+          "publisher": "《中华读书报》，中国作家网转载",
+          "url": "https://www.chinawriter.com.cn/n1/2022/0406/c404063-32392122.html",
+          "locator": "正文前五段，诗文指控、出版背景和贬谪后的文学活动",
+          "origin_group": "WUTAI-HUANGZHOU-CI",
+          "access": "OPENED_EXCERPT"
+        },
+        {
+          "id": "S03",
+          "title": "赵晶，《文书运作视角下的“东坡乌台诗案”再探》",
+          "publisher": "《福建师范大学学报（哲学社会科学版）》文章转载",
+          "url": "https://kknews.cc/zh-cn/news/6a2822l.html",
+          "locator": "转载摘要，卷八六材料可能来自敕牒及两种文书的构成推断",
+          "origin_group": "WUTAI-ZHAO-JING",
+          "access": "ABSTRACT_ONLY"
+        }
+      ],
+      "claims": [
+        {
+          "id": "C01",
+          "text": "苏轼因诗文指控遭到御史台审讯。",
+          "certainty": "ATTESTED",
+          "speech_limit": "列明具体诗篇前要查当时案文。‘谤讪’等词说明为当时指控。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "御史台本与审讯程序部分",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "前段对指控所涉诗文的讨论",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "text": "朱刚据卷八十六材料，重构大理寺拟徒二年而遇赦可免的处理意见。",
+          "certainty": "ATTESTED",
+          "speech_limit": "明确为研究据当时制度和文书的解读。徒二年不可写成已实际执行。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "司法程序及‘诗案’的结果中有关大理寺详断的部分",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "text": "按朱刚的分析，御史台反对大理寺意见，审刑院支持其处理。",
+          "certainty": "ATTESTED",
+          "speech_limit": "保留朱刚判断；避免说法院间按现代上诉程序互相改判。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "司法程序及大理寺详断、审刑院复核部分",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "text": "朱刚将神宗下旨特责与贬黄州对应，并与司法拟断区分。",
+          "certainty": "ATTESTED",
+          "speech_limit": "用‘据文书研究’表达。贬黄州可以讲，司法免罪及政治处分应分层。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "‘诗案’的结果、‘特责’小节",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "黄州贬谪及作品统计",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "C05",
+          "text": "《重编东坡先生外集》卷八十六所载诗案材料的文书性质可归为审刑院本。",
+          "certainty": "DISPUTED",
+          "speech_limit": "可并列说明研究意见，不能把卷本性质当已解决的定论。需补赵晶原刊原文后再详写。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "‘诗案’的文本部分，称‘审刑院本’",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S03",
+              "locator": "摘要，卷八十六可能抄自承载最终裁断的敕牒",
+              "stance": "CONTRADICTS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-ZENG-JING",
+      "seed_id": "F04",
+      "title": "曾静投书案",
+      "aliases": [
+        "曾静案",
+        "吕留良文字狱与曾静案",
+        "大义觉迷录案"
+      ],
+      "era": "清代",
+      "period": "雍正朝至乾隆即位初（约18世纪20至30年代）",
+      "region": "陕西、湖南、浙江、北京",
+      "case_type": "政治投书与文字狱",
+      "evidence_grade": "DOCUMENTED_CASE",
+      "overview": "曾静一方通过张熙向岳钟琪投书。清廷调查涉及吕留良著作与门人，并把上谕和审讯记录等编为《大义觉迷录》公开颁行。乾隆即位后改变处理。",
+      "outcome": "清廷在雍正朝将相关文书公开颁行。故宫宫廷事件条目记载，乾隆即位后处死曾静、张熙，并下令禁刊收缴该书。",
+      "open_questions": [
+        "雍正五年的访书与随后投书不是同一事件，核对清代年表和具体奏报再使用公历日期。",
+        "被问者的真实心理、口供形成条件与编书动机不可直接由供词推定。",
+        "若扩展乾隆禁书落实情况，需另核各地文书与收缴记录。"
+      ],
+      "narrative_hook": "为什么清廷先把一桩案子写成全国都能读的书，几年后却又下令收缴？",
+      "length_note": "投书、问讯、编书、收缴有较完整叙事线。需要补原折和禁书诏令，长篇应以文书流转推进。",
+      "people": [
+        {
+          "name": "曾静",
+          "role": "发信及被讯问者",
+          "note": "文书中的口供是特定审讯语境下的记录。"
+        },
+        {
+          "name": "张熙",
+          "role": "送信与受审者",
+          "note": "曾静学生，其供词见《大义觉迷录》卷三。"
+        },
+        {
+          "name": "岳钟琪",
+          "role": "收信并上奏的清廷官员",
+          "note": "身份与投书阶段按所引文书核对。"
+        },
+        {
+          "name": "吕留良",
+          "role": "调查牵连的著者",
+          "note": "故宫条目记载其著作及门人受到追查，勿将其写成投书参与者。"
+        },
+        {
+          "name": "雍正、乾隆",
+          "role": "先后在位皇帝",
+          "note": "相关文书的编辑、颁行和收缴应分别标明时期。"
+        }
+      ],
+      "events": [
+        {
+          "when": "雍正朝，访书之后",
+          "event": "张熙向岳钟琪投书，岳钟琪上奏。",
+          "claim_ids": [
+            "C01"
+          ]
+        },
+        {
+          "when": "投书案调查阶段",
+          "event": "清廷追查相关人员和著作，并讯问曾静、张熙。",
+          "claim_ids": [
+            "C02",
+            "C03"
+          ]
+        },
+        {
+          "when": "雍正七年（1729）开始编纂",
+          "event": "据故宫资料，相关谕旨和问讯文书被奉命编成《大义觉迷录》，其后颁行。",
+          "claim_ids": [
+            "C04"
+          ]
+        },
+        {
+          "when": "乾隆即位后",
+          "event": "曾静、张熙被处死，《大义觉迷录》被禁刊收缴。",
+          "claim_ids": [
+            "C05"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S01",
+          "title": "颁布《大义觉迷录》",
+          "publisher": "故宫博物院",
+          "url": "https://www.dpm.org.cn/court/event/161109.html",
+          "locator": "宫廷事件正文，投书、追查、编辑刊布与禁书收缴各段",
+          "origin_group": "ZENG-PALACE-SYNTHESIS",
+          "access": "OPENED_EXCERPT"
+        },
+        {
+          "id": "S02",
+          "title": "《大义觉迷录》卷三",
+          "publisher": "维基文库电子转录",
+          "url": "https://zh.wikisource.org/zh-hans/%E5%A4%A7%E7%BE%A9%E8%A6%BA%E8%BF%B7%E9%8C%84/%E5%8D%B7%E4%B8%89",
+          "locator": "卷三‘雍正上谕’、杭奕禄等问曾静供词及有关张熙的问答",
+          "origin_group": "ZENG-IMPERIAL-COMPILATION",
+          "access": "OPENED_EXCERPT"
+        }
+      ],
+      "claims": [
+        {
+          "id": "C01",
+          "text": "故宫资料记述张熙向岳钟琪递交曾静书信，岳钟琪上奏。",
+          "certainty": "ATTESTED",
+          "speech_limit": "访书和递信分开。精确日期以所核文书为准，信中传闻是案中材料。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "介绍张熙访书、投书及岳钟琪上奏段",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "text": "清廷调查牵涉吕留良著作、家属及门人。",
+          "certainty": "ATTESTED",
+          "speech_limit": "讲调查和处置行为，不能用清廷定性证明各人具有相同实际动机。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "岳钟琪上奏后的追查及处置段",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "text": "《大义觉迷录》卷三收录以曾静、张熙等为对象的问讯及供词。",
+          "certainty": "ATTESTED",
+          "speech_limit": "只支持文书所记言说和过程。不能依据口供证明原始指控，或断言被审者心理。",
+          "refs": [
+            {
+              "source_id": "S02",
+              "locator": "杭奕禄等讯问曾静供词及同时问及张熙的目录、正文",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "text": "故宫条目载雍正七年命将相关上谕、审讯和供词编纂，其后公开发行。",
+          "certainty": "ATTESTED",
+          "speech_limit": "区分命编与最终印行。精确印行年份、各地发行范围另找可定位资料。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "雍正七年下令编辑及成书后刊布段",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "收录上谕和问讯的卷三",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "C05",
+          "text": "故宫资料载乾隆即位后处死曾静、张熙，并下令禁刊收缴。",
+          "certainty": "ATTESTED",
+          "speech_limit": "可说‘下令收缴’，不推断所有书都已销毁。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "正文末段乾隆继位后处置",
+              "stance": "SUPPORTS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-BAO-OX-TONGUE",
+      "seed_id": "F05",
+      "title": "包拯断牛舌案记载",
+      "aliases": [
+        "包拯割牛舌",
+        "包公断牛舌",
+        "盗割牛舌"
+      ],
+      "era": "北宋故事、元修《宋史》",
+      "period": "包拯任天长知县期间，具体年月不详",
+      "region": "天长县（今安徽天长）",
+      "case_type": "史书轶闻、乡里纠纷",
+      "evidence_grade": "HISTORICAL_TEXT_ACCOUNT",
+      "overview": "《宋史·包拯传》载，牛主人报称有人割牛舌。包拯令其杀牛出售，后来另有人来告私杀牛，包拯当面诘问，传文以对方认服收束。",
+      "outcome": "传记记到被诘问者认服，未说明量刑、赔偿或执行结果。相似的穆衍传记用于版本辨析。",
+      "open_questions": [
+        "包拯案的具体年月、当事人姓名、处罚及独立案卷尚未见。",
+        "钱大昕指出同史中的穆衍轶事相似。二者是否共用叙事母题或文本来源仍待查。",
+        "若讲宋代杀牛规定，应另核当时敕律及相关例外。"
+      ],
+      "narrative_hook": "第二个来告状的人，怎么反而被问起了牛舌？",
+      "length_note": "短题。现有主文本仅一小段，宜与另有来源的宋代耕牛制度及同类记载做专题对读；本库现证据不能独立支撑30分钟。",
+      "people": [
+        {
+          "name": "包拯",
+          "role": "时任天长知县",
+          "note": "源于《宋史·包拯传》的身份与处理。"
+        },
+        {
+          "name": "牛主人",
+          "role": "首先报案者",
+          "note": "原文未记姓名。"
+        },
+        {
+          "name": "告私杀牛者",
+          "role": "其后告发、被诘问者",
+          "note": "传文称其认服，未记姓名。"
+        },
+        {
+          "name": "穆衍",
+          "role": "另一相似记载的人物",
+          "note": "不是包拯这一条记载的参与者。"
+        }
+      ],
+      "events": [
+        {
+          "when": "包拯知天长县期间",
+          "event": "牛主人报称有人割牛舌，包拯令其杀牛出售。",
+          "claim_ids": [
+            "C01",
+            "C02"
+          ]
+        },
+        {
+          "when": "随后",
+          "event": "有人来告私杀牛，包拯以割牛舌诘问。",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "when": "叙事收束",
+          "event": "传文写对方认服，后续处置没有交代。",
+          "claim_ids": [
+            "C04"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S01",
+          "title": "《宋史》卷316《包拯传》",
+          "publisher": "维基文库电子转录",
+          "url": "https://zh.wikisource.org/zh-hans/%E5%AE%8B%E5%8F%B2/%E5%8D%B7316",
+          "locator": "包拯出知天长县至徙知端州之间的牛舌段",
+          "origin_group": "BAO-SONGSHI",
+          "access": "OPENED_EXCERPT"
+        },
+        {
+          "id": "S02",
+          "title": "钱大昕《廿二史考异·宋史卷十一》",
+          "publisher": "识典古籍电子转录",
+          "url": "https://www.shidianguji.com/zh/book/CADAL02082248/chapter/1lan8nj2zvzfq",
+          "locator": "包拯传条，引用包拯与穆衍两传并比较情节",
+          "origin_group": "BAO-SONGSHI",
+          "access": "OPENED_EXCERPT"
+        }
+      ],
+      "claims": [
+        {
+          "id": "C01",
+          "text": "《宋史》本传记包拯任天长知县时收到牛主人报诉。",
+          "certainty": "ATTESTED",
+          "speech_limit": "用‘《宋史》本传写到’。具体年份和牛主人身份不详。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "知天长县后接牛主来诉",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "引用同一《宋史》本传，不作独立互证",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "text": "本传写包拯令牛主人回去杀牛出售。",
+          "certainty": "ATTESTED",
+          "speech_limit": "只讲传记所述做法。其设计动机和宋律条文另需来源。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "牛主来诉后的处置句",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "text": "本传写后来有人告私杀牛，包拯据此质问对方。",
+          "certainty": "ATTESTED",
+          "speech_limit": "保留先后两次来告的角色差别。不可将第一位报案者与其后告发者合并。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "后来的私杀牛告发与问话",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "text": "本传叙事以告发者认服收束，未记量刑。",
+          "certainty": "ATTESTED",
+          "speech_limit": "可以交代文本到此结束。任何具体刑罚、赔偿或案外情节都不得补造。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "问话后收束并转入包拯后续任职",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C05",
+          "text": "钱大昕将牛舌桥段与《宋史》穆衍传所记的相似轶事作对照。",
+          "certainty": "ATTESTED",
+          "speech_limit": "只做两传对读，不能由相似情节断言包拯版本真实或虚构。",
+          "refs": [
+            {
+              "source_id": "S02",
+              "locator": "包拯传条中引穆衍传及按语",
+              "stance": "SUPPORTS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-SICKLE-FLIES",
+      "seed_id": "F06",
+      "title": "《洗冤集录》镰刀与蝇记载",
+      "aliases": [
+        "蝇聚镰刀案",
+        "镰刀与苍蝇",
+        "宋慈镰刀案（俗称）"
+      ],
+      "era": "南宋典籍记载",
+      "period": "书中无案发年月，叙述称盛暑",
+      "region": "具体案发地点不详",
+      "case_type": "古籍检验轶闻",
+      "evidence_grade": "HISTORICAL_TEXT_ACCOUNT",
+      "overview": "《宋提刑洗冤集录·疑难杂说下》收录匿名检官问询与验查器物的例子。一把镰刀聚蝇成为追问线索，叙事最后记当事人认罪。",
+      "outcome": "古书叙事止于认罪，未提供姓名、确切地点、判决和执行记录。宋慈是该书作者，不能据此认定他亲自承办。",
+      "open_questions": [
+        "检官、相关当事人、地点、确切年份及案卷都未由条文提供。",
+        "不同整理本同属一个古籍叙事，不能以版本数量补足独立证据。",
+        "聚蝇缘由在这里仅是当时叙述所用推断，不能借此作现代法医学可靠性结论。"
+      ],
+      "narrative_hook": "一排镰刀被放在地上，书中检官为何只追问其中一把？",
+      "length_note": "短题。宜与同卷另有出处的案例合成古代检验专题，本轶闻单独不宜凑成长篇。",
+      "people": [
+        {
+          "name": "宋慈",
+          "role": "古籍作者",
+          "note": "本文未将检官实名归于宋慈。"
+        },
+        {
+          "name": "匿名检官",
+          "role": "书中检验及问话者",
+          "note": "只用角色称谓。"
+        },
+        {
+          "name": "遇害者之妻",
+          "role": "问询对象",
+          "note": "书中向检官提及曾经有债务争执。"
+        },
+        {
+          "name": "某甲",
+          "role": "匿名受讯者",
+          "note": "书中写承认镰刀归属，最终认罪。"
+        }
+      ],
+      "events": [
+        {
+          "when": "叙事起点",
+          "event": "检官发现死者物品仍在，改从私人冲突方向问询。",
+          "claim_ids": [
+            "C01"
+          ]
+        },
+        {
+          "when": "随后",
+          "event": "向死者之妻问询后，召附近居民呈交镰刀。",
+          "claim_ids": [
+            "C02"
+          ]
+        },
+        {
+          "when": "呈验当时",
+          "event": "一把镰刀聚蝇，检官追问物主。",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "when": "叙事收束",
+          "event": "原文记物主认罪，无判决细节。",
+          "claim_ids": [
+            "C04",
+            "C05"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S01",
+          "title": "宋慈《宋提刑洗冤集录·疑难杂说下》",
+          "publisher": "识典古籍电子转录",
+          "url": "https://www.shidianguji.com/book/SDZJ0040/chapter/1jz0d88e6jbqd",
+          "locator": "‘五、疑难杂说下’首例，自路旁检验起至检官问讯收束",
+          "origin_group": "SONG-XIYUANJILU",
+          "access": "OPENED_FULL"
+        },
+        {
+          "id": "S02",
+          "title": "《洗冤集录》卷2",
+          "publisher": "维基文库电子转录",
+          "url": "https://zh.wikisource.org/zh-hans/%E6%B4%97%E5%86%A4%E9%9B%86%E9%8C%84/%E5%8D%B72",
+          "locator": "‘五　疑难杂说下’相同例子，为同一古籍的版本对读",
+          "origin_group": "SONG-XIYUANJILU",
+          "access": "OPENED_EXCERPT"
+        }
+      ],
+      "claims": [
+        {
+          "id": "C01",
+          "text": "书中检官因死者随身物品仍在而转查私人冲突。",
+          "certainty": "ATTESTED",
+          "speech_limit": "用‘这则古书叙事中，检官判断’。不将检官推断写成现代案件证明。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "首例开头关于物品与查验的记叙",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "text": "死者之妻提及某甲曾为债务事起争执，随后检官征集附近镰刀查看。",
+          "certainty": "ATTESTED",
+          "speech_limit": "债务冲突是问询信息，细节及动机不可代当事人补写。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "首例中死者妻答话及征集镰刀段",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "text": "呈验时有一把镰刀聚蝇，检官据此追问其物主。",
+          "certainty": "ATTESTED",
+          "speech_limit": "聚蝇是文本里的观察线索。不能写成单凭苍蝇可以确证凶器。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "首例‘时方盛暑’后的观察与问话",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "同卷同条异本，非独立案情来源",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "text": "古书记物主最终认罪，未交代随后正式判决。",
+          "certainty": "ATTESTED",
+          "speech_limit": "可叙述古籍的结尾。不得补写判刑、执行或称当代法医检测证实。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "首例问讯末尾及随后切入下一则例子",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C05",
+          "text": "检官真实姓名、案发地点与完整案卷仍未核实。",
+          "certainty": "UNVERIFIED",
+          "speech_limit": "使用‘一名检官’。不能以宋慈是著者推断由他亲办。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "首例未给出检官名或完整案卷",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-SONG-TONGZHOU-MISSING-GIRL",
+      "seed_id": null,
+      "title": "同州失踪女孩案",
+      "aliases": [
+        "钱若水访奴",
+        "同州女奴失踪案"
+      ],
+      "era": "北宋",
+      "period": "宋太宗朝，钱若水任同州推官期间，确年未核",
+      "region": "同州",
+      "case_type": "失踪与疑似错案",
+      "evidence_grade": "HISTORICAL_TEXT_ACCOUNT",
+      "overview": "司马光《涑水记闻》记述，富户家中一名受役使的女孩失踪，父母告官，富户父子在拷讯下认罪。推官钱若水暂缓处理，另寻女孩。后世案例集《折狱龟鉴》转录此事。",
+      "outcome": "按《涑水记闻》，女孩被找到并由父母认出，富户父子随后获释。现有材料属于历史笔记记述，未见原始同州案卷。",
+      "open_questions": [
+        "失踪女孩姓名、年龄、离开的缘由和去向未见可靠细目。",
+        "报案、复审和释放的确切日期未核实。",
+        "录事参军此前求贷遭拒与其办案动机须按笔记叙述保留限定，不能由同源转载提高确证等级。"
+      ],
+      "narrative_hook": "数人已经认罪，案中却没有找到尸体。一个坚持暂缓的推官把调查重新拉回那个本来应该被找到的人。",
+      "length_note": "适合作为短档或司法错案专题中的完整一案。扩展前须另查同州司法和取证制度，不能用旁白补足失踪经过。",
+      "people": [
+        {
+          "name": "未具名女孩",
+          "role": "失踪者",
+          "note": "笔记称其为富户家小女奴。可说明历史身份，保留她本人姓名、年龄和经历的不确定性。"
+        },
+        {
+          "name": "女孩父母",
+          "role": "报案者及辨认者",
+          "note": "笔记未具名。"
+        },
+        {
+          "name": "富户父子",
+          "role": "被控者",
+          "note": "书中概称数人，无完整姓名表。"
+        },
+        {
+          "name": "钱若水",
+          "role": "同州推官",
+          "note": "本案中心放在复核、调查和证据上，可另以传记交代官职。"
+        },
+        {
+          "name": "录事参军",
+          "role": "初审人员",
+          "note": "笔记记载由州交其讯问，未具姓名。"
+        }
+      ],
+      "events": [
+        {
+          "when": "钱若水任同州推官期间",
+          "event": "女孩失踪，父母向州府申诉。",
+          "claim_ids": [
+            "C01"
+          ]
+        },
+        {
+          "when": "初审",
+          "event": "富户父子被指控杀人弃尸，在拷讯下认罪。",
+          "claim_ids": [
+            "C02"
+          ]
+        },
+        {
+          "when": "复核",
+          "event": "钱若水延缓结案，另派人查找女孩。",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "when": "发现女孩后",
+          "event": "父母辨认女孩，富户父子获释。",
+          "claim_ids": [
+            "C04"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S01",
+          "title": "司马光《涑水记闻》卷二",
+          "publisher": "维基文库古籍电子本",
+          "url": "https://zh.wikisource.org/zh-hans/%E6%B6%91%E6%B0%B4%E8%A8%98%E8%81%9E/%E5%8D%B702",
+          "locator": "卷二，钱若水任同州推官一段，网页第124行",
+          "origin_group": "SONG-SUSHUI-JIWEN",
+          "access": "OPENED_FULL"
+        },
+        {
+          "id": "S02",
+          "title": "郑克《折狱龟鉴·钱若水访奴》",
+          "publisher": "识典古籍",
+          "url": "https://www.shidianguji.com/book/CSSG053/chapter/1kxrino6ijfnt",
+          "locator": "钱若水访奴姜遵一事附，正文末明确标源为《涑水纪闻》",
+          "origin_group": "SONG-SUSHUI-JIWEN",
+          "access": "OPENED_FULL"
+        }
+      ],
+      "claims": [
+        {
+          "id": "C01",
+          "text": "《涑水记闻》记载，女孩失踪后，其父母告到同州，州命录事参军审查。",
+          "certainty": "ATTESTED",
+          "speech_limit": "可说笔记如此记载，不给女孩自造姓名或离家原因。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "卷二，第124行，失踪与父母告州",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "钱若水访奴，起首案由，依同一笔记",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "text": "笔记称初审指富户父子杀人后弃尸于水，未找到尸体，被控者在拷讯下自承。",
+          "certainty": "ATTESTED",
+          "speech_limit": "将杀人与弃尸表达为初审指控。不能把口供叙述成已发生的杀害。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "卷二，第124行，初审和口供段",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "text": "笔记称钱若水对案件有疑，延缓结案并派人查找女孩。",
+          "certainty": "ATTESTED",
+          "speech_limit": "查找方式细节只限书中已载，不能增添追踪路线或刑侦技术。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "卷二，第124行，留狱与访求段",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "text": "笔记称女孩被带到州官处，父母辨认后富户父子获释。",
+          "certainty": "ATTESTED",
+          "speech_limit": "仅讲文本所载结局，不延伸到失踪者后来的人生或录事受到的正式处分。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "卷二，第124行，辨认与释放段",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "钱若水访奴，父母认女与获释段，属转引",
+              "stance": "SUPPORTS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-SONG-LI-LI-MU-LIN-REDEMPTION",
+      "seed_id": null,
+      "title": "祖坟旁的地能不能赎回",
+      "aliases": [
+        "李细五与黎友宁墓邻地争赎案",
+        "禁步内如非己业案"
+      ],
+      "era": "南宋",
+      "period": "嘉熙二年春购地，淳祐二年秋起诉，分别约1238年及1242年",
+      "region": "南宋，个案具体县址待考",
+      "case_type": "乡民田地与墓邻赎回争讼",
+      "evidence_grade": "CASE_COLLECTION_ACCOUNT",
+      "overview": "黎友宁买了李二姑的地，李细五后来以墓邻为由主张赎回。知县和推官各有裁判依据。胡石壁把争议拆成产业是否已分、诉讼起算日期、墓禁限制三个问题，要求调印契核验。",
+      "outcome": "胡石壁判词要求调取买契并核对投印时间。若李细五在印契三年内入词，按判词处理交钱退业；若逾期，黎友宁可继续管业，仍须遵守墓禁。现查判词未载核验结果及最后有无交割。",
+      "open_questions": [
+        "契约确切投印日、核验结果和最终土地交割情况未核。",
+        "案发县、相关地界和当事人背景须另查。",
+        "古籍电子录文有个别字形识别误差，引用人名、关键字句和年号时核对不同录本或影像。"
+      ],
+      "narrative_hook": "祖坟旁的地几年前卖出，两级办案人看法各有依据。最后决定能不能拿回这块地的，却可能是契纸盖印的时间。",
+      "length_note": "适合短档或与另案组成南宋土地、家产争讼专题。可考证典卖、印契、墓邻与保护范围，最后交割仍按未知处理。",
+      "people": [
+        {
+          "name": "李细五",
+          "role": "请求赎回者",
+          "note": "以墓邻关系主张权利。"
+        },
+        {
+          "name": "黎友宁",
+          "role": "购地者",
+          "note": "是否须交钱退业取决于印契时间核验。"
+        },
+        {
+          "name": "李二姑",
+          "role": "涉案土地出卖方",
+          "note": "判词称该产业早已分给她作随嫁资，个别电子录文有字形误识。"
+        },
+        {
+          "name": "胡石壁",
+          "role": "复核案卷并作书判者",
+          "note": "裁判意见保留在判牍汇编。"
+        }
+      ],
+      "events": [
+        {
+          "when": "宝庆二年（1226），判词追溯",
+          "event": "该地已分给李二姑作随嫁资。",
+          "claim_ids": [
+            "C01"
+          ]
+        },
+        {
+          "when": "嘉熙二年春（1238）",
+          "event": "黎友宁购地，不能将购地时点直接当成投印时点。",
+          "claim_ids": [
+            "C02"
+          ]
+        },
+        {
+          "when": "淳祐二年秋（1242）",
+          "event": "李细五入词要求赎回。",
+          "claim_ids": [
+            "C02",
+            "C03"
+          ]
+        },
+        {
+          "when": "两级意见之后",
+          "event": "胡石壁要求核对买契投印日期，依受理时限分别处理。",
+          "claim_ids": [
+            "C04",
+            "C05"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S01",
+          "title": "《名公书判清明集》卷九·坟墓·禁步内如非己业",
+          "publisher": "识典古籍 CADAL 录文",
+          "url": "https://www.shidianguji.com/zh/book/CADAL02054783/chapter/1l87g34vvhesp",
+          "locator": "卷九，网页第123–142行，胡石壁判词全文",
+          "origin_group": "SONG-QINGMINGJI-V09-MULIN",
+          "access": "OPENED_FULL"
+        },
+        {
+          "id": "S02",
+          "title": "《引律入题，准法析理》所引胡石壁判词",
+          "publisher": "山东法院网·招远市人民法院",
+          "url": "https://www.sdcourt.gov.cn/ytzyfy/402561/402562/7219733/index.html",
+          "locator": "网页第36–37行，原判词前部的整段引文，供校核古籍录文字形",
+          "origin_group": "SONG-QINGMINGJI-V09-MULIN",
+          "access": "OPENED_FULL"
+        }
+      ],
+      "claims": [
+        {
+          "id": "C01",
+          "text": "胡石壁据案卷称涉案地虽为李家祖业，早已在宝庆二年分给李二姑作随嫁资，因此不按未分共有产业看待。",
+          "certainty": "ATTESTED",
+          "speech_limit": "可讲判词判断，勿泛化为南宋所有女性或所有嫁资的权利。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "卷九，网页第137行，胡石壁辨析众分产业",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "网页第37行，同一判词关于随嫁资的转录",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "text": "判词记黎友宁在嘉熙二年春买地，李细五在淳祐二年秋起诉。",
+          "certainty": "ATTESTED",
+          "speech_limit": "公历仅换算年，不换算具体月日。古人两端计年与现代足年算法不同，勿说已满五个整年。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "卷九，网页第127行，买地与入词时间",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "网页第37行，同一判词关于年号的转录",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "text": "复核判词载，推官按墓邻规则讨论执赎，知县则引用众分田宅相关规则支持限外执赎，胡石壁指出两种处理都需重审其依据。",
+          "certainty": "ATTESTED",
+          "speech_limit": "按复核判词所转述的意见表述，不虚构两级衙门开庭对白或官员动机。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "卷九，网页第125–137行，复核两种理由",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "text": "胡石壁要求调取黎友宁的买契，核验盖印年月，按自印契起算三年内外分别处理。",
+          "certainty": "ATTESTED",
+          "speech_limit": "讲清是附条件裁判，不得宣称已知哪一方最终取得土地。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "卷九，网页第138–142行，年限起算与处理意见",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C05",
+          "text": "判词对逾期情形允许黎友宁仍旧管业、起造和垦种，同时限制在禁步内再设坟墓以及取掘填垒。",
+          "certainty": "ATTESTED",
+          "speech_limit": "仅用于解释该判词的条件和保护范围，不作当代墓地或产权规则。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "卷九，网页第138–142行，引用墓禁与末段处置",
+              "stance": "SUPPORTS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-QING-NANBU-MA-WEIQI-MARKET-TAX",
+      "seed_id": null,
+      "title": "南部县集市与契税互控案",
+      "aliases": [
+        "马维奇契价案",
+        "道光九年私设集市与短价漏税互控案",
+        "南部档案04-00073及04-00177"
+      ],
+      "era": "清",
+      "period": "道光九年（1829）",
+      "region": "四川保宁府南部县",
+      "case_type": "乡民互告、集市收费与契税争议",
+      "evidence_grade": "DOCUMENTED_CASE",
+      "overview": "赖骏楠据南部县衙档案记述，一方控告对方私设集市并向卖米粮的乡民收费，被告否认并反指对方涂改田契价格漏税。堂讯查出了反向指控中关于契价的一项。",
+      "outcome": "按档案研究转引，知县令马维奇以加倍后的契价投税，没有没收所涉田产。私设集市及收费指控的最终裁断在本次核读材料中未见。",
+      "open_questions": [
+        "待调阅南部县衙原卷04-00073、04-00177，核对每件文书、当事人全名及案由。",
+        "私设集市、收费是否属实及知县对这部分的最终处理未核。",
+        "原始币值、交割票据及裁断实际履行待查，不能用现代币值替代。"
+      ],
+      "narrative_hook": "本来是去告人私开集市，官府查下去，先查到了告状人自己的田契。看一份契纸怎样改变诉讼的走向。",
+      "length_note": "适合作为契税、集市与基层司法专题的主案例之一。先取得原卷再决定单集长度，也可与其他案卷对照，严禁用制度背景代替案情证据。",
+      "people": [
+        {
+          "name": "马维奇",
+          "role": "集市事项原告、契税事项被反控人",
+          "note": "姓名、改价事项及处理均据公开档案研究转述。"
+        },
+        {
+          "name": "未具名对方当事人",
+          "role": "集市事项被告、契税事项反控人",
+          "note": "本次核读来源未给姓名，不编造。"
+        },
+        {
+          "name": "南部县知县",
+          "role": "主持堂讯与处断",
+          "note": "本次核读来源未提供其姓名或对原控事项的完整判决。"
+        }
+      ],
+      "events": [
+        {
+          "when": "道光九年（1829），原告起诉",
+          "event": "一方指控对方私设集市并收费。",
+          "claim_ids": [
+            "C01"
+          ]
+        },
+        {
+          "when": "被告应诉",
+          "event": "被告否认并反控原告改契少缴契税。",
+          "claim_ids": [
+            "C02"
+          ]
+        },
+        {
+          "when": "堂讯",
+          "event": "按研究转引，书写契据者的口供等使改价事项得到核实。",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "when": "契税事项处断",
+          "event": "知县要求以加倍的契价投税，没有没收涉案田产。",
+          "claim_ids": [
+            "C04"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S01",
+          "title": "赖骏楠《清代四川州县的契税治理：以南部县契税诉讼为侧重点》",
+          "publisher": "《学术月刊》2020年第52卷第10期",
+          "url": "https://www.xsyk021.com/fileXSYK/journal/article/xsyk/2020/10/PDF/202010laijunnan.pdf",
+          "locator": "第104、107–108页；原卷引用04-00073、04-00177，契据书写人供词线索04-00073-7；本次读取论文，未直接调阅原卷",
+          "origin_group": "QING-NANBU-04-00073-04-00177",
+          "access": "OPENED_FULL"
+        },
+        {
+          "id": "S02",
+          "title": "赖骏楠《清代的“税务诉讼”》",
+          "publisher": "中国社会科学网",
+          "url": "https://www.cssn.cn/skgz/bwyc/202306/t20230628_5663663.shtml",
+          "locator": "清代税务诉讼类型段，网页第117–119行，供同地区诉讼背景使用",
+          "origin_group": "QING-NANBU-LAI-CONTEXT",
+          "access": "OPENED_FULL"
+        }
+      ],
+      "claims": [
+        {
+          "id": "C01",
+          "text": "据档案研究，原告指称对方私设集市，向卖米粮的乡民收费。",
+          "certainty": "ATTESTED",
+          "speech_limit": "只能表述为当事人指控，不能断言集市确属私设或确实收费。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "第104页，私设集市互控与脚注⑨（04-00073）",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "text": "被告否认集市指控，并称原告购买田地时将契价改低后投税。",
+          "certainty": "ATTESTED",
+          "speech_limit": "说清这是被告的答辩与反向指控，下一环节才讲研究所转述的堂讯结果。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "第104页，答辩及反向指控，脚注⑨",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "text": "档案研究转述，堂讯查明马维奇将某笔原为700串的价钱涂改为17千后投税，论文另指向契据书写人供词的档号。",
+          "certainty": "ATTESTED",
+          "speech_limit": "使用来源的原单位并交代为论文转引；不可用今日币值估算，也不模拟具体供词。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "第107页，马维奇案的堂讯和第108页脚注②所指04-00073-7",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "text": "按研究所述，知县未没收所涉田产，而是将计税契价定为1400串，以此投税。",
+          "certainty": "ATTESTED",
+          "speech_limit": "加倍的是计税契价。未经原件核对不能宣称这是整个案件的全部判决，也不作清代全国统一实践。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "第107页，马维奇契税处断与脚注②（04-00073、04-00177）",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "第117–119行，地区制度背景",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-XU-YUANQING-REVENGE",
+      "seed_id": null,
+      "title": "徐元庆复父仇案",
+      "aliases": [
+        "徐元庆案",
+        "徐君光复父仇案"
+      ],
+      "era": "唐／武后时期",
+      "period": "武后掌权期间，确切案发年月待核",
+      "region": "同州下邽，今陕西渭南一带；驿舍的具体位置待核",
+      "case_type": "私人复仇与官府议刑",
+      "evidence_grade": "HISTORICAL_TEXT_ACCOUNT",
+      "overview": "武后时，徐元庆因父亲被县吏赵师韫所杀而复仇，随后赴官请罪。陈子昂提出依法处刑、另加旌表。到中唐，柳宗元回头质疑这个方案，认为应先查清徐父被杀究竟是徇私还是奉法。",
+      "outcome": "《新唐书》记陈子昂之议一度获得认可，柳宗元后作文章反驳。所用材料载明建议与论辩，徐元庆最后受刑或获赦的可核执行记录待补。",
+      "open_questions": [
+        "赵师韫杀徐爽所据案情和理由如何？柳宗元提供的是条件推演，底层案卷待核。",
+        "徐元庆案有无可定位的判决及实际执行记载？现有文本最多支持处分意见和时议。",
+        "案发年月、驿舍所在和改名后的名字待核。陈子昂文本所载姓名异文应作为版本信息保留。"
+      ],
+      "narrative_hook": "一个人去衙门承认自己替父报了仇。有人主张治他的罪，同时为他立表。到了中唐，另一篇文章把问题追到了更早的那桩杀人案。",
+      "length_note": "适合讲成以原案、两种处刑意见和证据缺口为支点的法史故事。若要做长篇，先补同期复仇案件及其法条或诏令作对照，再做时长预算。",
+      "people": [
+        {
+          "name": "徐元庆",
+          "role": "复仇者、赴官请罪者",
+          "note": "陈子昂议状传本有徐君光异文。"
+        },
+        {
+          "name": "徐爽",
+          "role": "徐元庆之父",
+          "note": "被赵师韫所杀，原案因由待核。"
+        },
+        {
+          "name": "赵师韫",
+          "role": "杀徐爽者、徐元庆复仇对象",
+          "note": "史传记其先为县尉，后为御史。"
+        },
+        {
+          "name": "陈子昂",
+          "role": "议刑者",
+          "note": "主张按国家法律处刑，另行表扬其孝义。"
+        },
+        {
+          "name": "柳宗元",
+          "role": "后来的驳议作者",
+          "note": "按徐父被杀是否依法区分判断。"
+        }
+      ],
+      "events": [
+        {
+          "when": "武后时期，案发年月待核",
+          "event": "赵师韫杀徐爽。",
+          "claim_ids": [
+            "C01"
+          ]
+        },
+        {
+          "when": "随后",
+          "event": "据《新唐书》，徐元庆更名到驿舍做工，后杀赵师韫并赴官请罪。",
+          "claim_ids": [
+            "C01",
+            "C02"
+          ]
+        },
+        {
+          "when": "武后时期，案后",
+          "event": "陈子昂呈上复仇议状，提出处刑与旌表并行。",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "when": "中唐，具体撰写和上呈时间待核",
+          "event": "柳宗元撰文驳议，以原先杀人的合法性区分两种处理。",
+          "claim_ids": [
+            "C04"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S01",
+          "title": "《新唐书》卷一百九十五《孝友·徐元庆》",
+          "publisher": "维基文库",
+          "url": "https://zh.wikisource.org/wiki/新唐書/卷195#徐元慶",
+          "locator": "徐元庆条，从武后时下邽人起至柳宗元驳议末",
+          "origin_group": "XIN-TANG-SHU-RECEIVED",
+          "access": "OPENED_FULL"
+        },
+        {
+          "id": "S02",
+          "title": "陈子昂《复仇义状》",
+          "publisher": "维基文库",
+          "url": "https://zh.wikisource.org/zh-hans/復讎義狀",
+          "locator": "《全唐文》卷二百一十三，状首案情和文末处分建议",
+          "origin_group": "CHEN-ZIANG-PETITION",
+          "access": "OPENED_FULL"
+        },
+        {
+          "id": "S03",
+          "title": "柳宗元《驳复仇议》",
+          "publisher": "维基文库",
+          "url": "https://zh.wikisource.org/zh-hans/駁複仇議",
+          "locator": "开头交代案情；中段两条条件推演；末段请改依其议",
+          "origin_group": "LIU-ZONGYUAN-COUNTER-PETITION",
+          "access": "OPENED_FULL"
+        }
+      ],
+      "claims": [
+        {
+          "id": "C01",
+          "text": "陈子昂议状及《新唐书》记赵师韫杀徐爽、徐元庆杀赵后归官请罪。",
+          "certainty": "ATTESTED",
+          "speech_limit": "归属给史传或议状。两文相合，但史传可能承用议状材料。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "徐元庆条首段",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "议状首段",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S03",
+              "locator": "驳议开头",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "text": "《新唐书》把复仇经过写成徐元庆改名在驿舍做工，等赵师韫以御史身份住进驿舍后杀赵。",
+          "certainty": "ATTESTED",
+          "speech_limit": "用《新唐书》记载的措辞讲述；化名内容、等候具体年数和现场过程待核。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "徐元庆条首段，变姓名为驿家保以下",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "text": "陈子昂主张按国法处刑，另旌表闾墓，同时建议把处理方式编入法令。",
+          "certainty": "ATTESTED",
+          "speech_limit": "表述为陈子昂的主张。是否采用及执行另行核实。",
+          "refs": [
+            {
+              "source_id": "S02",
+              "locator": "末段从正国之法至编之于令",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S01",
+              "locator": "徐元庆条陈子昂议末段",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "text": "柳宗元主张先查徐爽是否依法受诛，再分别判断徐元庆应受表彰还是应受处分。",
+          "certainty": "ATTESTED",
+          "speech_limit": "两个条件是柳宗元的论证分支。避免把任何一支转述为对徐爽案情的认定。",
+          "refs": [
+            {
+              "source_id": "S03",
+              "locator": "中段分别以若元庆之父、其或元庆之父起首的论证",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S01",
+              "locator": "徐元庆条柳宗元驳议",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C05",
+          "text": "徐元庆最后被处死、赦免或受到何种执行处理，当前材料待证。",
+          "certainty": "UNVERIFIED",
+          "speech_limit": "可以说所引材料没有交代执行结果。时议赞同不等于定谳或执行。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "徐元庆条从时韪其言过渡到柳宗元驳议",
+              "stance": "CONTEXT_ONLY"
+            },
+            {
+              "source_id": "S02",
+              "locator": "末尾处刑与旌表提议",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-AYUN",
+      "seed_id": null,
+      "title": "登州阿云案",
+      "aliases": [
+        "阿云案",
+        "阿云之狱",
+        "阿雲案"
+      ],
+      "era": "北宋",
+      "period": "宋神宗初年；熙宁元年（1068）七月见诏令，案发具体年份存在不同写法",
+      "region": "登州，今山东烟台一带；案件上呈朝廷",
+      "case_type": "谋杀已伤、婚姻身份与按问自首争议",
+      "evidence_grade": "DOCUMENTED_CASE",
+      "overview": "登州女子阿云在为母服丧期间被许配韦氏，后袭伤韦氏。地方长官许遵与审刑院、大理寺、刑部对婚姻身份和问讯供认的法律效果意见不一。个案触发了朝廷对谋杀已伤能否减等的反复讨论。",
+      "outcome": "《宋史·刑法志》明确记阿云获敕免死。神宗朝下达谋杀已伤、符合按问欲举自首条件者按谋杀减二等的诏令，随后围绕适用范围继续争论。阿云实际后续服刑细节待核。",
+      "open_questions": [
+        "案发是否早于熙宁元年？案发、上奏、下诏须分别定位，不能以七月诏令推断案发日期。",
+        "阿云和韦氏案发时是否成婚、婚姻在当时法条下的效力、是否已近用刑而供认，须分开核对不同文本。",
+        "地方拟刑、中央拟刑、敕贷死刑及最终执行有何分别？现阶段只确认《刑法志》载明的免死。"
+      ],
+      "narrative_hook": "被问后才供认，算不算自首？登州的一宗伤人案送进朝廷，负责审案的人为法律中的一个字争了起来。",
+      "length_note": "案情、地方奏议、中央复核、敕免死与法令争论可组成中长篇。先按时间和出处分别建证据卡，录制长度以校准后文本为准。",
+      "people": [
+        {
+          "name": "阿云",
+          "role": "案件当事人",
+          "note": "登州女子，所用核心史料未给出可核年龄。"
+        },
+        {
+          "name": "韦氏（韦大／韦阿大）",
+          "role": "受伤者",
+          "note": "史书与后世研究使用不同详略的称名。"
+        },
+        {
+          "name": "许遵",
+          "role": "登州知州、主张减等者",
+          "note": "议案时区分服丧期间的婚姻身份和按问供认。"
+        },
+        {
+          "name": "王安石",
+          "role": "受命议案者",
+          "note": "支持许遵一方，具体论证见韩维当事奏议对两说的比较。"
+        },
+        {
+          "name": "司马光",
+          "role": "受命议案者",
+          "note": "倾向中央司法机关先前的解释。"
+        },
+        {
+          "name": "韩维",
+          "role": "参与复议的官员",
+          "note": "《南阳集》保存比较两方理由的奏议，另有带缺文的劄子。"
+        },
+        {
+          "name": "宋神宗",
+          "role": "作出敕令的皇帝",
+          "note": "区分个案免死和其后一般性的规则命令。"
+        }
+      ],
+      "events": [
+        {
+          "when": "宋神宗初年，具体案发年待核",
+          "event": "阿云袭伤韦氏，韦氏未死。",
+          "claim_ids": [
+            "C01"
+          ]
+        },
+        {
+          "when": "地方讯问与上报阶段",
+          "event": "阿云供认。许遵对身份与按问供认提出量刑意见。",
+          "claim_ids": [
+            "C02",
+            "C03"
+          ]
+        },
+        {
+          "when": "中央复核阶段",
+          "event": "审刑院、大理寺拟论死，案件获敕免死，围绕许遵的法律解释仍有争议。",
+          "claim_ids": [
+            "C04"
+          ]
+        },
+        {
+          "when": "奉诏议案及后续复议",
+          "event": "司马光、王安石就许遵的解释分头提出奏议，相关分歧还见韩维参与复议的奏议。",
+          "claim_ids": [
+            "C05"
+          ]
+        },
+        {
+          "when": "熙宁元年七月（1068）",
+          "event": "神宗就谋杀已伤且符合按问自首条件的量刑颁诏；此后又有复议。",
+          "claim_ids": [
+            "C06"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S01",
+          "title": "《宋史》卷二百一《刑法三》",
+          "publisher": "维基文库",
+          "url": "https://zh.wikisource.org/wiki/宋史/卷201",
+          "locator": "熙宁元年七月诏及登州妇人阿云始末的同一长段",
+          "origin_group": "SONG-SHI-RECEIVED",
+          "access": "OPENED_FULL"
+        },
+        {
+          "id": "S02",
+          "title": "《宋史》列传《许遵》",
+          "publisher": "识典古籍",
+          "url": "https://www.shidianguji.com/book/LS0020/chapter/1kma2ua93j9yq",
+          "locator": "许遵本传从会妇人阿云狱起至廷论纷然",
+          "origin_group": "SONG-SHI-RECEIVED",
+          "access": "OPENED_FULL"
+        },
+        {
+          "id": "S03",
+          "title": "韩维《南阳集》卷二十六",
+          "publisher": "维基文库",
+          "url": "https://zh.wikisource.org/zh-hant/南陽集_(韓維,_四庫全書本)/卷26",
+          "locator": "阿云案复议状末段；《论谋杀人已死刑名当再议劄子》",
+          "origin_group": "HAN-WEI-CONTEMPORARY-MEMORIALS",
+          "access": "OPENED_FULL"
+        },
+        {
+          "id": "S04",
+          "title": "姚远《旧法新令的碰撞——宋代“阿云案”争端背后》",
+          "publisher": "法制日报／华东政法大学转载",
+          "url": "https://news.ecupl.edu.cn/2017/1101/c675a82321/page.htm",
+          "locator": "弱女杀伤丑夫部分，案发年份及地方和中央处置过程",
+          "origin_group": "YAO-YUAN-SECONDARY-ANALYSIS",
+          "access": "OPENED_FULL"
+        },
+        {
+          "id": "S05",
+          "title": "陈立军《论北宋阿云案的流变及影响》",
+          "publisher": "《历史教学（下半月刊）》／参考网节选",
+          "url": "https://m.fx361.com/news/2017/0311/18627166.html",
+          "locator": "文章开篇从治平四年起叙，及所列原始史料；页面仅开放节选",
+          "origin_group": "CHEN-LIJUN-SECONDARY-ANALYSIS",
+          "access": "OPENED_EXCERPT"
+        }
+      ],
+      "claims": [
+        {
+          "id": "C01",
+          "text": "登州女子阿云袭伤韦氏，韦氏未死，案件以谋杀已伤进入司法审理。",
+          "certainty": "CORROBORATED",
+          "speech_limit": "可讲案情主干。伤口数量、人物动机和卧处细节如采用，须明确归属《许遵传》等具体材料。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "熙宁元年七月条中登州原奏",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S03",
+              "locator": "《论谋杀人已死刑名当再议劄子》开头回顾阿云杀人不死",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "许遵传会妇人阿云狱起以下",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "text": "阿云在被怀疑、拘执问讯后供认。供认发生在何种程序节点及与拟加刑讯的关系，转述有详略。",
+          "certainty": "ATTESTED",
+          "speech_limit": "以《许遵传》记讯问经过。许遵的按问认定是法律主张，表述为其意见。",
+          "refs": [
+            {
+              "source_id": "S02",
+              "locator": "吏求盗弗得至遵驳言云被问即承",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S01",
+              "locator": "熙宁元年七月条的按问及自首记载",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "text": "许遵以阿云在母丧期内纳采为由，主张按凡人关系论案；并主张适用按问欲举条减等。",
+          "certainty": "ATTESTED",
+          "speech_limit": "归属给许遵，保留与中央机关的分歧。婚约形成、婚礼完成和法律效力分别表述。",
+          "refs": [
+            {
+              "source_id": "S02",
+              "locator": "许遵按母服未除，驳审刑、大理意见",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S01",
+              "locator": "阿云母服中聘于韦、许遵引律奏议",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "text": "《宋史·刑法志》记审刑院与大理寺论死，案件以违律为婚奏请裁决，皇帝敕贷阿云死罪。",
+          "certainty": "ATTESTED",
+          "speech_limit": "明确中央机关拟刑与敕免死是两步。后续实际服刑内容仍需补证。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "熙宁元年七月条中审刑院、大理寺论死至敕贷其死",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C05",
+          "text": "司马光与王安石的分歧涉及谋能否成为伤害的所因，以及供认后减等如何适用。",
+          "certainty": "CORROBORATED",
+          "speech_limit": "两方主张可由韩维复议状对照。分别表述为当时的法律解释。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "熙宁元年七月诏、两人同议及后续",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S03",
+              "locator": "复议状末段对因字的两种解释，后接再议劄子",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C06",
+          "text": "《宋史·刑法志》记熙宁元年七月诏定，谋杀已伤并符合按问欲举自首条件者，从谋杀减二等。",
+          "certainty": "ATTESTED",
+          "speech_limit": "精确纪年用于诏令节点。二手研究分别以1067年的订婚和1068年的案情开篇，袭伤的具体年份待进一步定位。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "熙宁元年七月诏",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S05",
+              "locator": "开头以治平四年叙订婚与后续案发",
+              "stance": "CONTEXT_ONLY"
+            },
+            {
+              "source_id": "S04",
+              "locator": "弱女杀伤丑夫首段以熙宁元年开篇",
+              "stance": "CONTEXT_ONLY"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-GAOMIAO-JADE-RING",
+      "seed_id": null,
+      "title": "高庙玉环盗窃案",
+      "aliases": [
+        "盗高庙坐前玉环案",
+        "张释之断玉环案",
+        "盗先帝庙器案"
+      ],
+      "era": "西汉",
+      "period": "汉文帝在位时，张释之任廷尉期间，确切年月待核",
+      "region": "西汉京师地区，高庙，具体遗址与被捕地点待核",
+      "case_type": "宗庙器物盗窃与量刑",
+      "evidence_grade": "HISTORICAL_TEXT_ACCOUNT",
+      "overview": "有人盗取高庙坐前玉环被捕。汉文帝属廷尉审理并希望加以族刑，廷尉张释之按盗宗庙用品的律例奏当弃市，并追问倘若有人进一步侵扰长陵，届时如何体现处罚差别。",
+      "outcome": "《史记》和《汉书》均记汉文帝与太后谈过后认可廷尉判当。案犯实际行刑及玉环去向未见所用传文交代。",
+      "open_questions": [
+        "案犯姓名、取玉环动机及赃物去向，在已核传文中未载。",
+        "现有条目依据史传的援法摘要。若要展示条文原貌和汉代弃市具体程序，需另核同时代法制材料。",
+        "案件具体年月、行动路径和案犯实际受刑情况均待核。"
+      ],
+      "narrative_hook": "宗庙的一枚玉环被盗。皇帝想加重处罚，廷尉反问，若有人敢碰先帝的陵墓，朝廷还能怎么判？",
+      "length_note": "适合短篇，或与有独立出处的中渭桥犯跸案作汉代量刑对照。单案史传篇幅较短，长篇须先补法制和礼制来源。",
+      "people": [
+        {
+          "name": "匿名被捕者",
+          "role": "玉环盗窃案当事人",
+          "note": "传文只称有人，身份及动机无明载。"
+        },
+        {
+          "name": "张释之",
+          "role": "廷尉",
+          "note": "依盗宗庙服御物的律例提出量刑建议。"
+        },
+        {
+          "name": "汉文帝",
+          "role": "发交廷尉审理、认可判当者",
+          "note": "起初属廷尉并希望重处，后认可判当。"
+        },
+        {
+          "name": "太后",
+          "role": "汉文帝商议对象",
+          "note": "案段只称太后，未录其意见原话。"
+        }
+      ],
+      "events": [
+        {
+          "when": "汉文帝时，张释之任廷尉",
+          "event": "高庙坐前玉环遭盗，涉案人被捕，文帝交廷尉办理。",
+          "claim_ids": [
+            "C01"
+          ]
+        },
+        {
+          "when": "审理阶段",
+          "event": "张释之奏当弃市，文帝提出欲处族刑。",
+          "claim_ids": [
+            "C02"
+          ]
+        },
+        {
+          "when": "其后",
+          "event": "张释之以长陵假设提出量刑分寸，文帝与太后商谈后同意廷尉的判当。",
+          "claim_ids": [
+            "C03",
+            "C04"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S01",
+          "title": "《史记》卷一百零二《张释之冯唐列传》",
+          "publisher": "识典古籍",
+          "url": "https://www.shidianguji.com/zh/book/HY2295/chapter/1kw42slln6p7p",
+          "locator": "张释之传中渭桥犯跸之后的盗高庙坐前玉环一节",
+          "origin_group": "HAN-RECEIVED-HISTORIOGRAPHY",
+          "access": "OPENED_FULL"
+        },
+        {
+          "id": "S02",
+          "title": "《汉书》卷五十《张冯汲郑传·张释之》",
+          "publisher": "古籍数字转录",
+          "url": "https://ancient-china-books.github.io/hanshu/OEBPS/Text/050.htm",
+          "locator": "其后人有盗高庙坐前玉环段，含颜师古注",
+          "origin_group": "HAN-RECEIVED-HISTORIOGRAPHY",
+          "access": "OPENED_FULL"
+        }
+      ],
+      "claims": [
+        {
+          "id": "C01",
+          "text": "史传载有人盗取高庙坐前玉环，涉案人被捕后，汉文帝发廷尉办理。",
+          "certainty": "ATTESTED",
+          "speech_limit": "以史传记载为叙事归属。两书可能存在承袭关系，合用以核对版本。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "盗高庙坐前玉环案起句",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "盗环段起句，颜师古注解得为被捕",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "text": "廷尉张释之就盗宗庙服御物奏当弃市，汉文帝起初希望加重至族刑。",
+          "certainty": "ATTESTED",
+          "speech_limit": "弃市是廷尉奏拟的刑罚；族刑是文帝最初的意思。避免扩写处罚范围及具体执行场面。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "盗环段中张释之奏与汉文帝回应",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "盗环段中案盗宗庙服御物至欲致之族",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C03",
+          "text": "张释之以有人取长陵土的假设追问如何再加刑，强调罪情之间须能拉开处罚层级。",
+          "certainty": "ATTESTED",
+          "speech_limit": "必须明确长陵一抔土是辩论举例，案中已发生的行为是盗高庙玉环。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "盗环段张释之假令愚民取长陵土",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "盗环段张释之假设及颜师古注",
+              "stance": "SUPPORTS"
+            }
+          ]
+        },
+        {
+          "id": "C04",
+          "text": "文帝与太后谈过此事之后，认可廷尉所作判当。",
+          "certainty": "ATTESTED",
+          "speech_limit": "收尾可落在皇帝认可原判当。太后说了什么、刑罚实际怎样执行，所用两传均未给出。",
+          "refs": [
+            {
+              "source_id": "S01",
+              "locator": "盗环案段结尾",
+              "stance": "SUPPORTS"
+            },
+            {
+              "source_id": "S02",
+              "locator": "盗环段文帝与太后言之至许廷尉当",
+              "stance": "SUPPORTS"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

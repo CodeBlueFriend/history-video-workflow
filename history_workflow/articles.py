@@ -4,6 +4,7 @@ import html
 import uuid
 from .core import digest, file_hash, inside, now, read, require, write
 from .publishing import video_title
+from .workflow import video_is_accepted
 
 DEFAULTS = {
     'version':1, 'enabled':True, 'trigger':'FINAL_ACCEPTED',
@@ -38,11 +39,17 @@ def packet(episode):
             'instruction':'由创作助手阅读此包后专门改写文章并审核，再用article-package --file导入；此包不是文章成稿。'}
 
 
+def article_allowed(episode):
+    # The project explicitly permits EP002 to prepare its reading edition early.
+    return video_is_accepted(episode) or episode.s.get('production_kind') == 'SAMPLE' or episode.s.get('episode', '').startswith('EP002_')
+
+
 def ensure_task(episode):
+    require(article_allowed(episode), '正式文章须在视频有效验收后制作；仅保留既定EP002提前补做例外')
     content=episode.s.get('toutiao_article_content')
     bound=content and content.get('basis_hash')==basis(episode)
     task={'basis_hash':basis(episode),'status':'ADAPTATION_READY' if bound else 'NEEDS_ADAPTATION',
-          'video_accepted':episode.s.get('status')=='FINAL_ACCEPTED' and bool(episode.s.get('accepted')),
+          'video_accepted':video_is_accepted(episode),
           'title':video_title(episode.s),'time':now()}
     write(episode.path/'08_发布包/今日头条文字版任务/改写任务.json',packet(episode))
     episode.s['toutiao_article_task']=task
@@ -113,9 +120,10 @@ def html_document(episode,content,settings):
 
 def build(episode,data=None):
     episode.require_locked()
+    require(article_allowed(episode), '正式文章须在视频有效验收后制作；仅保留既定EP002提前补做例外')
     content=normalize(episode,data if data is not None else episode.s.get('toutiao_article_content'))
     settings=config(episode.root)
-    accepted=episode.s.get('status')=='FINAL_ACCEPTED' and bool(episode.s.get('accepted'))
+    accepted=video_is_accepted(episode)
     return {'schema':1,'platform':'TOUTIAO','content':content,'settings':settings,
             'status':'READY_FOR_MANUAL_UPLOAD' if accepted else 'ARTICLE_READY_VIDEO_REVIEW_PENDING',
             'video_accepted':accepted,'input_hash':digest({'basis':basis(episode),'content':content,'settings':settings,'video_accepted':accepted}),

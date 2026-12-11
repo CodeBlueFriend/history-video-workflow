@@ -7,7 +7,7 @@ from history_workflow.publishing import save_package,check_package
 
 @pytest.fixture
 def ep(tmp_path):
-    s={'title':'合成故事','status':'PREVIEW_REVIEW','accepted':None,'production_kind':'FORMAL',
+    s={'episode':'EP002_合成文章例外','title':'合成故事','status':'PREVIEW_REVIEW','accepted':None,'production_kind':'FORMAL',
        'script':{'text':'合成故事人物甲被指控，钱款没有查实。'},
        'publication':{'title':'合成故事：一场追查'},
        'sources':{'SRC001':{'title':'合成来源（非真实史料）'}}}
@@ -39,9 +39,9 @@ def test_preview_cannot_be_claimed_as_video_acceptance_and_html_escapes_content(
     assert data['upload']['state']=='NOT_UPLOADED'
     assert not data['video_accepted']
     ep.s.update(status='FINAL_ACCEPTED',accepted={'evidence':'synthetic'})
-    with pytest.raises(WorkflowError,match='过期'):check_article(ep)
+    assert check_article(ep)['status']=='ARTICLE_READY_VIDEO_REVIEW_PENDING'
     ready=after_completion(ep)
-    assert ready['status']=='READY_FOR_MANUAL_UPLOAD'
+    assert ready['status']=='ARTICLE_READY_VIDEO_REVIEW_PENDING'  # A status label is not actual acceptance
     assert (folder/'今日头条文字版.md').exists()
 
 def test_article_requires_current_sources_title_and_actual_review(ep):

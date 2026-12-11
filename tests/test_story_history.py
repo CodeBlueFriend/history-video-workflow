@@ -65,7 +65,7 @@ def test_same_plot_without_character_field_is_duplicate(root):
 
 
 def test_selection_rechecks_history_after_batch_saved(root):
-    data={'id':'batch','options':[{'id':key,'title':title,'summary':'内容','angle':'角度','story':s} for key,title,s in [('A','故事甲',story()),('B','故事乙',other())]]}
+    data={'id':'batch','options':[{'id':key,'title':title,'summary':'内容','angle':'角度','celebrity_relation':'合成人物','suspense':'测试','sources_boundary':'测试','fiction_boundary':'测试','duration_seconds':[900,1800],'story':s} for key,title,s in [('A','故事甲',story()),('B','故事乙',other()),('C','故事丙',{'storyline_id':'synthetic-third','characters':['测试人'],'core_event':'合成第三独立事件','conflict':'测试第三冲突','turning_points':['独立第三转折'],'outcome':'第三结果'})]]}
     save_options(root,data)
     new_episode(root,'另一项目已先占用此故事',story=story())
     with pytest.raises(WorkflowError, match='故事线重复'):select(root,'batch','A')
@@ -74,7 +74,7 @@ def test_selection_rechecks_history_after_batch_saved(root):
 
 
 def test_duplicates_within_candidate_batch_and_missing_profile_rejected(root):
-    options=[{'id':str(i),'title':str(i),'summary':'内容','angle':'角度','story':story()} for i in range(2)]
+    options=[{'id':str(i),'title':str(i),'summary':'内容','angle':'角度','celebrity_relation':'合成人物','suspense':'测试','sources_boundary':'测试','fiction_boundary':'测试','duration_seconds':[900,1800],'story':story()} for i in range(3)]
     with pytest.raises(WorkflowError, match='故事线重复'):save_options(root,{'id':'dups','options':options})
     options[1]['story']=other();options[0].pop('story')
     with pytest.raises(WorkflowError, match='故事线档案'):save_options(root,{'id':'missing','options':options})

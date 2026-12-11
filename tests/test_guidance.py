@@ -31,7 +31,12 @@ def test_help_displays_startup_reading(capsys):
     assert '先找具体故事' in capsys.readouterr().out
 
 
-def test_launch_without_command_displays_guide_and_usage(capsys):
+def test_launch_without_command_starts_new_session(tmp_path, capsys, monkeypatch):
+    from history_workflow.core import initialize
+    root = tmp_path/'runtime'
+    initialize(root, tmp_path/'delivery')
+    monkeypatch.setattr('history_workflow.cli.default_root', lambda: root)
     assert main([]) == 0
     output = capsys.readouterr().out
-    assert 'startup-guide' in output and '先找具体故事' in output
+    assert json.loads(output)['phase'] == 'TOPIC_DISCOVERY'
+    assert '先找具体故事' in output

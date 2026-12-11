@@ -1,6 +1,6 @@
 import copy
 import pytest
-from history_workflow.budget import DEFAULTS, preflight, start_run, finish_run
+from history_workflow.budget import DEFAULTS, preflight, start_run, finish_run, stage_event
 from history_workflow.core import WorkflowError, initialize, new_episode, Episode
 
 def state():
@@ -47,3 +47,19 @@ def test_sparse_plan_cannot_reduce_script_image_budget():
     assert p['planned_body_images']==2
     assert p['additional_body_images_needed']==44
     assert p['image_count_basis']=='MAX_OF_PLAN_AND_SCRIPT_BUDGET'
+
+def test_stage_timer_splits_active_waiting_and_untracked_wall_time(tmp_path,monkeypatch):
+    initialize(tmp_path);name=new_episode(tmp_path,'阶段计时')['episode'];ep=Episode(tmp_path,name)
+    ep.s['script']={'text':'甲乙丙'}
+    clock=[100.0];monkeypatch.setattr('history_workflow.budget.time.time',lambda:clock[0])
+    start_run(ep)
+    clock[0]=110;stage_event(ep,{'stage':'uploads','action':'start'})
+    clock[0]=120;stage_event(ep,{'stage':'uploads','action':'pause'})
+    clock[0]=150;stage_event(ep,{'stage':'uploads','action':'resume'})
+    clock[0]=170;stage_event(ep,{'stage':'uploads','action':'finish'})
+    clock[0]=180;result=finish_run(ep,{})
+    metrics=result['stage_metrics']
+    assert metrics['total_stage_active_seconds']==30
+    assert metrics['total_stage_waiting_seconds']==30
+    assert metrics['untracked_wall_seconds']==20
+    assert metrics['basis'].startswith('user-recorded')
