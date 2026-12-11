@@ -222,6 +222,7 @@ def set_plan(episode, plan):
     episode.s.setdefault('minimax_control_plan_history', []).append(old)
     episode.s['minimax_control_plan'] = plan
     episode.invalidate('audio')
+    episode.s['user_audio_acceptance'] = None
     for asset in episode.s.get('assets', {}).values():
         if asset.get('kind') == 'audio': asset['stale'] = True
     episode.s['audio_tasks'] = []
@@ -247,6 +248,7 @@ def upgrade_pacing(episode, data):
     episode.s['minimax_config_snapshot'] = cfg
     episode.s['minimax_control_plan'] = {}
     episode.invalidate('audio')
+    episode.s['user_audio_acceptance'] = None
     for asset in episode.s.get('assets', {}).values():
         if asset.get('kind') == 'audio': asset['stale'] = True
     episode.s['lock'] = None

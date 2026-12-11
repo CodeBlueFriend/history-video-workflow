@@ -44,7 +44,7 @@ def test_plan_invalidation_and_fingerprint(ep):
  from history_workflow.minimax import set_plan
  ep.s['minimax_config_snapshot']={**DEFAULT}
  ep.s['assets']={'A001':{'kind':'audio','stale':False}}
- ep.s['audio_acceptance']={'accepted':True};ep.s['estimate']={'in_range':True};ep.s['timing_calibration']={'old':True};ep.s['formal_audio_task']={'task_id':'old'}
+ ep.s['audio_acceptance']={'accepted':True};ep.s['user_audio_acceptance']={'accepted':True};ep.s['estimate']={'in_range':True};ep.s['timing_calibration']={'old':True};ep.s['formal_audio_task']={'task_id':'old'}
  plan={'script_hash':digest(ep.s['script']['text']),'model':'speech-2.8-hd','support':support(),'paragraphs':{'P001':{'insertions':[item(3,'<#0.5#>')]}}}
  # fixture has no punctuation boundary at offset 3; rejected without mutating state.
  with pytest.raises(WorkflowError):set_plan(ep,plan)
@@ -52,6 +52,7 @@ def test_plan_invalidation_and_fingerprint(ep):
  zero={'script_hash':digest(ep.s['script']['text']),'paragraphs':{}}
  assert set_plan(ep,zero)['status']=='UPDATED'
  assert ep.s['assets']['A001']['stale'] is True and ep.s['audio_acceptance'] is None
+ assert ep.s['user_audio_acceptance'] is None
  assert ep.s['timing_calibration'] is None and ep.s['estimate'] is None
  assert set_plan(ep,zero)['status']=='UNCHANGED'
 
