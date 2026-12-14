@@ -26,7 +26,7 @@ def formal_task(episode):
         from .timing import validate_current
         contract = validate_current(episode)
         task['synthesis_hash'] = contract['synthesis_hash']
-        if contract.get('basis') == 'DIRECT_FULL_AUDIO_TEXT_ESTIMATE':
+        if contract.get('basis') in ('DIRECT_FULL_AUDIO_TEXT_ESTIMATE', 'MEASURED_FULL_AUDIO_PENDING_CONTENT_REVIEW'):
             # The user chose one complete MiniMax generation without preview.
             # Keep settings explicitly pending until the full-audio receipt arrives.
             task['settings_status'] = 'PENDING_FULL_GENERATION_RECEIPT'

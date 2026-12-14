@@ -132,6 +132,8 @@ def parser():
     q.add_argument('episode'); q.add_argument('file', type=Path)
     q = sub.add_parser('minimax-check', help='检查MiniMax稿是否对应当前原稿')
     q.add_argument('episode')
+    q = sub.add_parser('timing-full-audio', help='锁稿前仅以完整解码音轨实测时长；正文对应和听审保持待核')
+    q.add_argument('episode'); q.add_argument('file', type=Path)
     q = sub.add_parser('audio-human-review', help='用户已完成人工全轨审核时登记对应与听审，不要求ASR')
     q.add_argument('episode'); q.add_argument('--asset', default='A001'); q.add_argument('--declaration', required=True)
     q = sub.add_parser('document'); q.add_argument('episode'); q.add_argument('stage', choices=['PLAN','TIMED'])
@@ -358,6 +360,10 @@ def main(argv=None):
                 elif cmd == 'minimax-check':
                     from .minimax import check
                     result = check(episode)
+                elif cmd == 'timing-full-audio':
+                    from .timing import register_full_audio_measurement, measure_estimate
+                    receipt = register_full_audio_measurement(episode, args.file)
+                    result = {'measurement': receipt, 'timing': measure_estimate(episode)}
                 elif cmd == 'minimax-plan':
                     from .minimax import set_plan
                     result = set_plan(episode, read(args.file))

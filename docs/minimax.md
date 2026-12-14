@@ -56,3 +56,7 @@
 明确采用经试听的标签时，构造 JSON 计划，`script_hash` 绑定 `digest(纯正文)`；`support` 包括 model、model_verified、web_verified、evidence；各 `paragraphs.Pnnn.insertions` 项有 offset、tag、purpose、reason、listening_evidence、context（normal或suffering）。位置按读音替换后的Python字符偏移，须为自然标点边界、正文中间，不能堆叠或切断人名等意群。先 `minimax-plan EP名称 plan.json`，再重新校准/计算时长，最后 `minimax-package EP名称`。计划变化会使旧音频、验收、剪辑和时长失效。候选未试听时不写入计划、不进入正文；按三类段落另行保存试听任务。
 
 正文与配音稿移除已登记插入项后逐字一致；存在读音替换时依据映射比较替换前后，不能用全局删除标签字符串冒充逐位置核对。样音语速计算先减去样音中已知的显式停顿，全文估算时将当前计划的显式停顿加一次；自然停顿已在样音语速中，不再额外叠加。没有样音或完整音轨时按假设范围预测并明确标记；不将预测、模型API文档或网页支持视作试听通过。
+
+### 全篇音频先到、预测区间未达标时
+
+用户已授权跳过样音并直接生成完整音频的本集，可用 `timing-full-audio 集名 本集待导入音频绝对路径` 全程解码并绑定音频哈希、纯稿哈希和当前配音包哈希。此时只采用实测时长重新计算时长门禁；`MEASURED_FULL_AUDIO_PENDING_CONTENT_REVIEW` 明确表示正文对应、网页设置及人工听审尚未通过。时长落入目标后，再运行 `lock 集名` 生成正式配音版本和任务，接着运行 `audio-arrived 集名` 收取原件。控制标签、原稿或音频字节变化会使旧回执失效。只有后续逐项核对及用户正常倍速全轨听审通过，才能运行音频验收并进入视觉制作。

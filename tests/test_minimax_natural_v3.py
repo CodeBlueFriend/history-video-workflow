@@ -63,3 +63,22 @@ def test_pronunciation_and_pause_accounting():
  assert rows[0]['reading_text']=='雍正年间。曾敬投书。'
  assert rows[0]['spoken'].replace('<#0.6#>','')==rows[0]['reading_text']
  assert pause_seconds(rows)==.6
+
+def test_measured_full_audio_is_duration_only_and_hash_bound(tmp_path, monkeypatch):
+ from history_workflow import timing
+ audio=tmp_path/'full.wav';audio.write_bytes(b'synthetic audio bytes')
+ monkeypatch.setattr(timing,'duration',lambda path:1600.0)
+ source=script(); h=digest(source['text'])
+ state={'episode':'EP_TEST','script':source,'range':[1500,2100],
+        'minimax_config_snapshot':{**DEFAULT},'minimax_package':{'package_hash':'package-1'},
+        'direct_audio_policy':{'status':'USER_AUTHORIZED_DIRECT_FULL_AUDIO','episode':'EP_TEST',
+                               'script_hash':h,'authorization_text':'synthetic authorization',
+                               'rate_range':[160,220]},
+        'direct_full_audio_measurement':{'status':'DECODED_DURATION_ONLY','path':str(audio),
+                                         'audio_sha256':timing.file_hash(audio),'duration_seconds':1600.0,
+                                         'script_hash':h,'minimax_package_hash':'package-1'}}
+ result=timing.estimate_state(state)
+ assert result['basis']=='MEASURED_FULL_AUDIO_PENDING_CONTENT_REVIEW'
+ assert result['prediction_interval']==[1600.0,1600.0] and result['in_range']
+ state['direct_full_audio_measurement']['minimax_package_hash']='old'
+ with pytest.raises(WorkflowError):timing.estimate_state(state)

@@ -1,7 +1,8 @@
 """Explicit synthesis and projection contracts; V6 states retain their old path."""
 import copy
 import math
-from .core import digest, effective, require, now, duration, read
+from pathlib import Path
+from .core import digest, effective, file_hash, require, now, duration, read
 
 SETTINGS=('model','voice','speed','emotion','pause_policy','segmentation')
 
@@ -38,6 +39,37 @@ def preview(s,config):
     return {'spoken_hash':digest(spoken),'pause_seconds':pause,'config_hash':digest(config)}
 
 
+def register_full_audio_measurement(episode, path):
+    """Use a decoded full recording for duration only; content/listening stay pending."""
+    from .intake import decode
+    from .layout import episode_directory
+    from .minimax import check
+    inbox = episode_directory(episode) / '02_音频素材/待导入'
+    path = Path(path).resolve()
+    require(path.is_file() and path.parent == inbox.resolve(), '只能测量本集待导入目录中的完整音频')
+    require(check(episode)['status'] == 'CURRENT', '当前 MiniMax 稿须先生成并核对')
+    direct = episode.s.get('direct_audio_policy') or {}
+    require(direct.get('status') == 'USER_AUTHORIZED_DIRECT_FULL_AUDIO'
+            and direct.get('script_hash') == digest(episode.s['script']['text']), '缺少当前稿直生成授权')
+    before = (path.stat().st_size, path.stat().st_mtime_ns)
+    sha = file_hash(path)
+    measured = decode(path)
+    require(before == (path.stat().st_size, path.stat().st_mtime_ns) and file_hash(path) == sha,
+            '测量期间音频文件变化')
+    receipt = {'status': 'DECODED_DURATION_ONLY', 'path': str(path), 'audio_sha256': sha,
+               'duration_seconds': measured['seconds'], 'script_hash': digest(episode.s['script']['text']),
+               'minimax_package_hash': episode.s['minimax_package']['package_hash'],
+               'decode': measured, 'content_review': 'PENDING', 'human_listening': 'PENDING', 'measured_at': now()}
+    previous = episode.s.get('direct_full_audio_measurement') or {}
+    if all(previous.get(key) == receipt[key] for key in ('status', 'path', 'audio_sha256',
+           'duration_seconds', 'script_hash', 'minimax_package_hash')):
+        return {**previous, 'reused': True}
+    episode.s['direct_full_audio_measurement'] = receipt
+    episode.s['estimate'] = None
+    episode.save('登记完整音轨的解码实测时长；不代表口播一致或听审通过')
+    return receipt
+
+
 def estimate_state(s):
     require(s.get('script') and s['script'].get('text'), '尚无口播正文')
     c=s.get('timing_calibration')
@@ -48,6 +80,34 @@ def estimate_state(s):
                     and direct.get('episode')==s.get('episode')
                     and direct.get('script_hash')==digest(s['script']['text'])
                     and direct.get('authorization_text'), '全篇直生成授权缺失或对应旧稿')
+            measured = s.get('direct_full_audio_measurement') or {}
+            if measured:
+                require(measured.get('status') == 'DECODED_DURATION_ONLY'
+                        and measured.get('script_hash') == digest(s['script']['text'])
+                        and measured.get('minimax_package_hash') == (s.get('minimax_package') or {}).get('package_hash'),
+                        '完整音轨时长回执对应旧稿或旧配音包')
+                audio_path = Path(measured['path'])
+                require(audio_path.is_file() and file_hash(audio_path) == measured['audio_sha256']
+                        and abs(duration(audio_path) - measured['duration_seconds']) < 0.01,
+                        '完整音轨时长回执文件已变化')
+                audio = number(measured['duration_seconds'], True)
+                video = project(audio, policy(s)); ph = projection_hash(s)
+                cfg = s.get('minimax_config_snapshot') or {}
+                return {'characters': effective(s['script']['text'], direct.get('readings',{})),
+                        'count_version': 1, 'rate': None,
+                        'basis': 'MEASURED_FULL_AUDIO_PENDING_CONTENT_REVIEW',
+                        'audio_seconds': audio, 'video_seconds': video,
+                        'prediction_interval': [video, video],
+                        'synthesis_hash': digest({'script_hash': measured['script_hash'],
+                                                  'minimax_package_hash': measured['minimax_package_hash'],
+                                                  'config': cfg, 'audio_sha256': measured['audio_sha256']}),
+                        'projection_hash': ph,
+                        'timing_plan_hash': digest([measured['audio_sha256'], measured['minimax_package_hash'], ph, video]),
+                        'timing_profile_hash': None,
+                        'config': {'settings': 'UNCONFIRMED_UNTIL_CONTENT_REVIEW', 'voice': None},
+                        'measured_audio_sha256': measured['audio_sha256'],
+                        'in_range': s['range'][0] <= video <= s['range'][1],
+                        'calibration_note': '完整音轨已全程解码，时长实测；正文对应、实际网页设置和人工听审仍待核验'}
             low,high=direct.get('rate_range',[0,0])
             require(type(low) in (int,float) and type(high) in (int,float) and 0<low<=high,
                     '全篇直生成估算语速区间无效')
@@ -153,7 +213,7 @@ def validate_current(episode):
         from .workflow import require_audio
         accepted=require_audio(episode)
         require(accepted['audio_sha256']==result['accepted_audio_sha256'],'用户验收的完整音频哈希不一致')
-    elif result.get('basis')=='DIRECT_FULL_AUDIO_TEXT_ESTIMATE':
+    elif result.get('basis') in ('DIRECT_FULL_AUDIO_TEXT_ESTIMATE', 'MEASURED_FULL_AUDIO_PENDING_CONTENT_REVIEW'):
         pass
     else:
         for sample in episode.s['timing_calibration']['samples']:episode.verify_file(sample)
@@ -188,6 +248,14 @@ def validate_audio(episode,total):
                 'projection_hash':projection_hash(episode.s),
                 'relative_prediction_error':abs(total-e['audio_seconds'])/e['audio_seconds'],
                 'basis':'DIRECT_FULL_AUDIO_MEASURED_AFTER_GENERATION'}
+    if e.get('basis') == 'MEASURED_FULL_AUDIO_PENDING_CONTENT_REVIEW':
+        require(abs(total - e['audio_seconds']) < 0.01, '当前音轨与预锁稿时长回执不一致')
+        require(any(a.get('kind') == 'audio' and not a.get('stale')
+                    and a.get('sha256') == e['measured_audio_sha256'] for a in episode.s.get('assets', {}).values()),
+                '当前导入音轨与预锁稿哈希不一致')
+        return {'measured_narration_seconds': total, 'projected_video_seconds': p,
+                'projection_hash': projection_hash(episode.s), 'relative_prediction_error': 0.0,
+                'basis': 'MEASURED_FULL_AUDIO_PENDING_CONTENT_REVIEW'}
     settings=episode.s['timing_calibration']['settings']
     receipts=episode.s.get('audio_receipts',[])
     for t in episode.s['audio_tasks']:
