@@ -1,5 +1,7 @@
 # V8 累计更新
 
+新建正式集采用[文稿规则 v13 和独立复读流程](docs/story-editor.md)。运行 `./scripts/history-workflow script-check EP编号_集名` 可只读定位旧稿里的重复、难读句和证据问题。
+
 新建稿件默认采用 MiniMax 自然讲述规则 v3：生成稿默认没有控制标签或自动停顿；经网页能力核验和实际小样试听后，才可通过 `minimax-plan` 绑定少量语义标签。旧集保持原配音快照，使用 `minimax-upgrade` 显式升级。操作和验收状态见 [MiniMax 配音说明](docs/minimax.md)。
 
 当前工作区已启用双方向菜单、版本化资料与案件库、样音时长合同、说书证据映射、有限续跑和独立播放量对照。使用、迁移与实际验证边界见 [V8说明](docs/workflow-v8.md)。旧集保留原快照；真实MiniMax样音、全片听审及新集端到端验证仍按证据执行。
@@ -40,11 +42,11 @@
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-workflow.txt
 ./scripts/history-workflow init --output-dir "$HOME/Desktop/历史故事长篇"
-./scripts/history-workflow topic-options examples/topic-options.json
-./scripts/history-workflow topic-select history-topics-001 --minimum 900 --maximum 1800
+./scripts/history-workflow v8-migrate
+./scripts/history-workflow start
 ```
 
-最后一步显示候选内容，输入编号后可补充个人想法。后续可用 `idea 集名 想法.txt` 继续追加。Windows 可使用 `.venv/Scripts/python -m history_workflow` 替代 shell 入口。
+最后一步显示选题方向。用 `./scripts/history-workflow start --direction 1` 选择历史名人，或用 `--direction 2` 选择民间故事与案件。已有 V8 工作区更新代码后运行一次 `v8-migrate` 即可。选题及立项见 [V8 工作流](docs/workflow-v8.md)。Windows 可使用 `.venv/Scripts/python -m history_workflow` 替代 shell 入口。
 
 - [故事线历史与重复检查](docs/story-history.md)（人物可重复，故事线不能重复，样片与测试排除）
 - [说书式口播编写规则](docs/workflow-v5.md#说书式口播编写)（背景铺垫、人物入场、情境二创与口播/考据分开）

@@ -1,40 +1,11 @@
-"""Narration guidance snapshots; writing and editorial checks are performed externally."""
+"""Freeze the workspace rules per episode. Fresh installs and fallback share one template."""
 import copy
-from .core import read
+from .core import TEMPLATE, read
 
-DEFAULTS = {
-    'version': 12,
-    'voice': '面对没有背景知识的听众，以说书人口吻缓缓道来。',
-    'opening': ['先交代时间处境、名人背景及眼前变化。',
-                '主要人物出场时说清身份、人物关系和当前难题。',
-                '先铺垫风险再展开遭遇，不以陌生姓名和未解释动作突入，也不先报完结局。'],
-    'development': ['按处境、目标、阻碍、行动、结果推进，场景转换有承接。',
-                    '二创深入到叙事顺序、情境、动作和人物选择的代价，不能只改古文措辞。',
-                    '少用比喻、反问与同义复述凑时长；具体事件不足时补材料或调整容量。',
-                    '官称和历史术语就地用白话解释，口吻自然，不堆评书套话。'],
-    'source_delivery': '书名、作者、论文、原页核查、转引关系与争议说明放配套资料；口播不反复报来源，不讲写作过程。',
-    'adaptation': {
-        'allowed': ['不改关键事件的情境化场景、动作和节奏重构。',
-                    '基于人物处境的概括性推演；不是已知心事或新增史实。'],
-        'record': '逐段记录史实、笔记传闻、推演和情境重构；改编性质在配套及发布说明中交代。',
-        'limits': ['不把无据密谈、具体心理、同日同屋或司法结论写成史实。',
-                   '供词未查实等影响故事理解的限定仍以故事语言保留，不能只藏在附件。',
-                   '来源不频繁出声不等于将争议叙述升级成确定事实。']
-    },
-    'review_checks': ['零背景听众能理解开场与人物关系。', '有铺垫、有行动推进、有后果，结尾兑现标题。',
-                      '正文无论文腔、考据说明或元写作。', '情境重构与事实边界有逐段记录。'],
-    'execution': '工作台只保存规则、绑定版本和传递审核包；生成、阅读与审稿必须实际执行，不自动冒称完成。',
-    'natural_narration_20261211': {
-        'goal': '零背景可理解、语义连贯、清楚耐听；官称术语在需要处简短解释。',
-        'transitions': '承接句按需使用，须带来新信息；不机械碎句、连续反问或重复强调。',
-        'semantic_groups': '完整人名、官称、时间和紧密因果意群保持连贯。',
-        'evidence': '保留史料限定；新增事实或改变含义重新审核。',
-        'tags': '默认零标签，以标点及句式表达；任何标签和停顿须语义合理、核对实际支持并试听。',
-        'legacy': '仅新稿默认采用；既有锁稿和在制集须明确升级。'
-    }
-}
+RULES = '00_项目配置/文稿编写规则.json'
+DEFAULTS = read(TEMPLATE / RULES)
 
 
 def config(root):
-    path = root / '00_项目配置/文稿编写规则.json'
+    path = root / RULES
     return read(path) if path.exists() else copy.deepcopy(DEFAULTS)

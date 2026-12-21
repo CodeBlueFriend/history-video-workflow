@@ -3,6 +3,12 @@ from .core import WorkflowError, digest, file_hash, inside, require
 
 
 def writer_ready(episode):
+    from .editorial import enabled, chapter_checks
+    if enabled(episode.s):
+        budget = episode.s.get('chapter_budget') or {}
+        require(budget.get('chapters') and budget.get('outline_hash') == digest(episode.s.get('outline')),
+                '先登记当前提纲的章节预算')
+        chapter_checks(budget)
     # A user may explicitly waive the separate pre-writing human review for a
     # single episode. Keep this distinct from PASS: bind the waiver to the
     # exact evidence and outline signatures so any later edit invalidates it.
@@ -123,7 +129,30 @@ def derive(episode):
         episode.require_locked()
     except (WorkflowError, KeyError) as exc:
         blockers.append(str(exc))
-        if s.get('script'):
+        from .editorial import enabled
+        if enabled(s):
+            try:
+                writer_ready(episode)
+            except WorkflowError as error:
+                blockers = [str(error)]
+            else:
+                phase, action, blockers = 'SCRIPT_REVIEW', 'writer-task', []
+                if s.get('script'):
+                    from .narration import validate_map
+                    try:
+                        validate_map(episode)
+                    except WorkflowError as error:
+                        action, blockers = 'paragraph-evidence', [str(error)]
+                    else:
+                        blockers = episode.blockers(content_only=True)
+                        if blockers:
+                            action = 'review-packet'
+                        elif not (s.get('timing_calibration') or s.get('direct_audio_policy') or s.get('user_audio_acceptance')):
+                            action = 'timing-calibrate'
+                        else:
+                            blockers = episode.blockers()
+                            action = 'timing' if blockers else 'lock'
+        elif s.get('script'):
             phase, action = 'SCRIPT_REVIEW', 'review-packet'
         else:
             try:

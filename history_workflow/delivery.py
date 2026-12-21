@@ -79,8 +79,12 @@ def stable_export(episode, files):
                '07_成片': '06_视频成片/正式' if video_is_accepted(episode) else '06_视频成片/预览',
                '04_素材/导出原件': '06_视频成片/正式' if video_is_accepted(episode) else '06_视频成片/预览',
                '04_素材/工程原件': '05_剪辑资料/工程说明'}
+    packaged_cover_hashes = {sha for relative, sha in files.items()
+                             if relative.startswith('08_发布包/') and '/封面/' in relative}
     copied = []
     for relative, sha in files.items():
+        if relative.startswith('04_素材/封面/') and sha in packaged_cover_hashes:
+            continue
         source = inside(episode.path, relative)
         destination = '08_资料与创作说明'
         for prefix, folder in mapping.items():

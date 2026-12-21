@@ -12,6 +12,7 @@ import sys
 import tempfile
 import uuid
 import wave
+from . import editorial
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -202,6 +203,8 @@ def new_episode(root, title, minimum=None, maximum=None, brief=None, story=None,
         from .writing import config as writing_config
         state['writing_rules'] = writing_config(root)
         if state.get('timing_contract_version'):
+            if editorial.enabled(state):
+                state['narration_profile'] = copy.deepcopy(state['writing_rules'].get('narration_profile', PROFILE))
             from .timing import policy
             state['timing_policy'] = policy(state)
         write(staging / '00_项目记录/工作台状态.json', state)
@@ -337,6 +340,15 @@ class Episode:
             require(all(x in self.s['sources'] for x in data['sources']), '主张引用未知来源')
             require(data['reliability'] in ('SUPPORTED', 'LIMITED', 'DISPUTED', 'UNVERIFIED'), '可靠程度无效')
             self.s['claims'][data['id']] = data
+        elif kind == 'claim-archive':
+            require(editorial.enabled(self.s), '仅新版文稿支持主张备查')
+            cid = data.get('id')
+            require(cid in self.s['claims'] and editorial.key(data.get('reason')), '需填写当前主张编号及备查理由')
+            budget = self.s.get('chapter_budget') or {}
+            require(not any(cid in ch['claims'] for ch in budget.get('chapters', [])),
+                    '主张仍在章节预算内，请先调整提纲或预算')
+            self.s.setdefault('claim_archive', []).append({
+                'claim':self.s['claims'].pop(cid), 'reason':data['reason'], 'time':now()})
         elif kind in ('timeline', 'disputes'):
             require(isinstance(data, list), '需要 JSON 数组')
             self.s[kind] = data
@@ -352,10 +364,18 @@ class Episode:
                 require(data.get(key), f'文稿缺少 {key}')
             paragraphs = [p.strip() for p in re.split(r'\n\s*\n', data['text']) if p.strip()]
             require(paragraphs and '此处填写' not in data['text'], '不能采用空白占位模板')
+            if editorial.enabled(self.s):
+                require(editorial.key(data['author']), '作者不能为空')
+                for record in self.s['stage_reviews'].values():
+                    editorial.independent(record['reviewer'], data['author'])
+                if (self.s.get('script') or {}).get('text') != data['text']:
+                    editorial.reset_script_dependencies(self.s)
             data = {**data, 'version': (self.s['script'] or {}).get('version', 0)+1, 'paragraphs': [{'id': f'P{i:03d}', 'text': p} for i,p in enumerate(paragraphs, 1)]}
             self.s['script'] = data
         else:
             raise WorkflowError('未知内容类型')
+        if editorial.enabled(self.s):
+            self.s.pop('paragraph_evidence', None)
         self.invalidate('script' if kind == 'script' else 'evidence')
         if kind == 'outline':
             self.s['status'] = 'OUTLINE_REVIEW'
@@ -370,6 +390,8 @@ class Episode:
             keys += ('outline',)
             if self.s.get('timing_contract_version'): keys += ('chapter_budget',)
         payload = {k:self.s.get(k) for k in keys}
+        if editorial.enabled(self.s):
+            payload.update({k:self.s.get(k) for k in ('narration_profile','story_direction','story_subtype')})
         # Claim-to-paragraph links are draft-dependent and are reviewed with
         # the script. Including them in the pre-writing evidence signature
         # creates a circular gate: a script revision renumbers paragraphs,
@@ -401,6 +423,11 @@ class Episode:
         packet['paragraph_evidence'] = self.s.get('paragraph_evidence')
         packet['chapter_budget'] = self.s.get('chapter_budget')
         packet.update(role=role, input_hash=self.stage_signature(role), instruction='只审核资料可追溯性、主张边界或提纲结构；不对尚未生成的稿件评分。')
+        if editorial.enabled(self.s):
+            packet['focus'] = editorial.FOCUS[role]
+            packet.pop('paragraph_evidence')
+            if role == 'evidence':
+                packet.pop('chapter_budget')
         path = self.path / f'03_审核记录/独立任务/{role}_前置_{packet["input_hash"][:12]}.json'
         write(path, packet)
         return {'packet':str(path), 'input_hash':packet['input_hash']}
@@ -417,6 +444,10 @@ class Episode:
                 require((self.s.get('chapter_budget') or {}).get('outline_hash') == digest(self.s['outline']), '缺少当前章节预算')
             prior = self.s['stage_reviews'].get('evidence', {})
             require(prior.get('conclusion')=='PASS' and prior.get('input_hash')==self.stage_signature('evidence'), '须先完成当前资料审核')
+        if editorial.enabled(self.s):
+            self.editable(None)
+            editorial.independent(data['reviewer'], (self.s.get('script') or {}).get('author'))
+            require(editorial.key(data['evidence']), '前置审核依据不能为空')
         self.s['stage_reviews'][role] = data
         self.s['status'] = ('OUTLINE_REVIEW' if role=='evidence' else 'DRAFTING') if data['conclusion']=='PASS' else 'BLOCKED'
         return self.save('前置独立审核 ' + role)
@@ -431,23 +462,34 @@ class Episode:
         packet['paragraph_evidence'] = self.s.get('paragraph_evidence')
         packet['chapter_budget'] = self.s.get('chapter_budget')
         path = self.path / f'03_审核记录/独立任务/{role}_{self.signature()[:12]}.json'
+        links = {}
+        if editorial.enabled(self.s):
+            editorial.ready_for_review(self, role)
+            links = editorial.review_context(self, packet, path)
         write(path, packet)
-        return {'packet': str(path), 'input_hash': self.signature()}
+        return {'packet': str(path), 'input_hash': self.signature(), **links}
 
     def review(self, data):
         if self.s.get('narration_profile'):
-            require(data.get('narration_profile_hash') == digest(self.s['narration_profile']) and data.get('narration_evidence'), '说书审核需绑定规则与实际段落依据')
+            returned = editorial.enabled(self.s) and data.get('conclusion') == 'FAIL'
+            require(data.get('narration_profile_hash') == digest(self.s['narration_profile']) and
+                    (returned or data.get('narration_evidence')), '说书审核需绑定规则与实际段落依据')
         require(self.s['script'], '尚无文稿')
         require(data.get('role') in ROLES and data.get('input_hash') == self.signature(), '审核角色或输入版本不匹配')
         require(data.get('reviewer') and data['reviewer'] != self.s['script']['author'], '审稿人与作者必须分离')
         require(data.get('evidence') and data.get('conclusion') in ('PASS', 'FAIL') and isinstance(data.get('issues'), list), '缺少实审依据、结论或问题数组')
-        scores = data.get('scores', {})
-        require(set(scores) == set(SCORES), '必须填写六维评分')
-        for key, maximum in SCORES.items():
-            v = scores[key]
-            require(isinstance(v, dict) and isinstance(v.get('score'), (int, float)) and 0 <= v['score'] <= maximum and v.get('reason'), f'{key} 评分/理由无效')
-        if data['role'] == 'coherence':
-            require(all(data.get('checks', {}).get(k) for k in ('time', 'identity', 'knowledge', 'causality', 'transition', 'repetition', 'promise')), '缺少整稿连贯性逐项复检')
+        if editorial.enabled(self.s):
+            self.editable(None)
+            editorial.ready_for_review(self, data['role'])
+            editorial.validate_review(self.s, data)
+        else:
+            scores = data.get('scores', {})
+            require(set(scores) == set(SCORES), '必须填写六维评分')
+            for key, maximum in SCORES.items():
+                v = scores[key]
+                require(isinstance(v, dict) and isinstance(v.get('score'), (int, float)) and 0 <= v['score'] <= maximum and v.get('reason'), f'{key} 评分/理由无效')
+            if data['role'] == 'coherence':
+                require(all(data.get('checks', {}).get(k) for k in ('time', 'identity', 'knowledge', 'causality', 'transition', 'repetition', 'promise')), '缺少整稿连贯性逐项复检')
         for issue in data['issues']:
             for key in ('id', 'paragraph', 'quote', 'severity', 'description', 'evidence', 'repair', 'acceptance'):
                 require(issue.get(key), f'问题缺少 {key}')
@@ -468,6 +510,10 @@ class Episode:
         require(data.get('input_hash') == self.signature(), '复审输入版本不匹配')
         require(data.get('reviewer') and data['reviewer'] != self.s['script']['author'] and data.get('evidence'), '缺少独立复审人与依据')
         outcome = data.get('outcome')
+        if editorial.enabled(self.s):
+            self.editable(None)
+            editorial.independent(data['reviewer'], self.s['script']['author'])
+            require(editorial.key(data['evidence']), '复审依据不能为空')
         require(outcome in ('FIXED', 'FAILED', 'ACCEPTED', 'RETAINED'), '复审结果无效')
         if outcome == 'ACCEPTED':
             require(issue['severity'] == 'P1' and not issue['factual'] and data.get('user_acceptance'), '仅非事实性 P1 可由用户逐项接受')
@@ -503,13 +549,15 @@ class Episode:
         self.save('文稿时长估算')
         return result
 
-    def blockers(self):
+    def blockers(self, *, content_only=False):
         errors = []
         s = self.s
+        signature = self.signature()
+        strict = editorial.enabled(s)
         if s.get('timing_contract_version'):
             from .timing import validate_current
             from .narration import validate_map
-            for validator in (validate_current, validate_map):
+            for validator in ((validate_map,) if content_only else (validate_current, validate_map)):
                 try: validator(self)
                 except WorkflowError as exc: errors.append(str(exc))
         if not s['script'] or not s['outline'] or not s['sources'] or not s['claims']:
@@ -526,6 +574,12 @@ class Episode:
             if role in ('evidence', 'outline'):
                 stage = s['stage_reviews'].get(role, {})
                 if stage.get('input_hash') == self.stage_signature(role) and stage.get('conclusion') == 'PASS':
+                    if strict and s.get('script'):
+                        try:
+                            editorial.independent(stage.get('reviewer'), s['script']['author'])
+                            require(editorial.key(stage.get('evidence')), '前置审核依据为空')
+                        except WorkflowError as exc:
+                            errors.append(role + ' ' + str(exc))
                     continue
                 waiver = s.get('stage_review_waiver') or {}
                 if (waiver.get('authorized_by') == 'USER'
@@ -538,16 +592,29 @@ class Episode:
                     errors.append(role + ' 缺少当前前置审核')
                     continue
             r = s['reviews'].get(role, {})
-            if r.get('input_hash') != self.signature() or r.get('conclusion') != 'PASS' or sum(x['score'] for x in r.get('scores', {}).values()) < 85:
+            if r.get('input_hash') != signature or r.get('conclusion') != 'PASS':
+                errors.append(role + ' 缺少当前版本合格审核')
+                continue
+            if strict:
+                try:
+                    require(r.get('role') == role and r.get('narration_profile_hash') == digest(s['narration_profile']),
+                            '审核角色或说书规则不符')
+                    editorial.validate_review(s, r)
+                except (WorkflowError, KeyError, TypeError) as exc:
+                    errors.append(role + ' ' + str(exc))
+                    continue
+            if sum(x['score'] for x in r.get('scores', {}).values()) < 85:
                 errors.append(role + ' 缺少当前版本合格审核')
         for issue in s['issues'].values():
             history = issue['history']
-            valid = history and history[-1]['input_hash'] == self.signature()
+            valid = history and history[-1]['input_hash'] == signature
             if issue['severity'] != 'P3' or issue['factual']:
                 if not valid or issue['status'] not in ('FIXED', 'ACCEPTED', 'RETAINED'):
                     errors.append(issue['id'] + ' 尚未完成当前版本复审')
+        if content_only:
+            return errors
         e = s['estimate'] or {}
-        if e.get('input_hash') != self.signature() or not e.get('in_range'):
+        if e.get('input_hash') != signature or not e.get('in_range'):
             errors.append('文稿时长估算未达标')
         return errors
 
@@ -861,6 +928,18 @@ class Episode:
                 for artifact in latest['files']:
                     self.verify_file(artifact)
                     files[artifact['path']] = artifact['sha256']
+        caption_hash = (self.s.get('plan') or {}).get('caption_sha256')
+        if caption_hash:
+            subtitle_dir = self.path / '05_AI剪辑交接包/字幕'
+            current_cards = [p for p in subtitle_dir.glob('*_字幕卡_v*.json')
+                             if file_hash(p) == caption_hash]
+            require(len(current_cards) == 1, '当前镜头计划绑定的字幕卡缺失或不唯一')
+            cards = current_cards[0]
+            version = cards.stem.rsplit('_', 1)[-1]
+            srt = subtitle_dir / f'{self.s["episode"].split("_", 1)[0]}_完整字幕_{version}.srt'
+            require(srt.is_file(), '当前字幕卡对应的独立SRT缺失')
+            for path in (cards, srt):
+                files[str(path.relative_to(self.path))] = file_hash(path)
         if self.s.get('publication_packages'):
             from .publishing import check_package
             for artifact in check_package(self)['files']:

@@ -129,6 +129,8 @@ def test_calibration_requires_real_files_and_review(root,tmp_path):
 def test_paragraph_change_invalidates_map(root):
     e=Episode(root,new_episode(root,'说书')['episode']);text='主题。'+narration.PROFILE['greeting']+'人物行动。'
     e.s['script']={'text':text,'paragraphs':[{'id':'P001','text':text}]};e.s['writing_rules']['closing']={}
+    # Pre-v13 snapshots have neither chapter assignments nor a derived reverse index.
+    e.s['writing_rules'].pop('story_editor')
     e.s['claims']={'C001':{}};e.s['sources']={'SRC001':{}}
     data={'script_hash':digest(text),'profile_hash':digest(e.s['narration_profile']),'paragraphs':[{'id':'P001','text_hash':digest(text),'nature':'ALLEGATION','claims':['C001'],'sources':['SRC001'],'qualifications':['仅为指控']}]}
     e.s['paragraph_evidence']=data;narration.validate_map(e)
@@ -202,16 +204,26 @@ def test_v8_vertical_lock_formal_package_then_human_wait(root,tmp_path):
     for role in ('evidence','outline'):
         e.stage_review({'role':role,'input_hash':e.stage_signature(role),'reviewer':'synthetic-editor','evidence':'synthetic only','conclusion':'PASS','issues':[]})
     closing=e.s['writing_rules'].get('closing',{}).get('text','')
-    text='合成主题。'+narration.PROFILE['greeting']+'字'*7000
+    text='合成主题。'+narration.PROFILE['greeting']+'字'*3500+'\n\n合成转折。'+'字'*3500+'\n\n合成结局。'
     if closing:text+='\n\n'+closing
     e.content('script',{'text':text,'author':'synthetic-writer'})
-    narration.import_map(e,{'script_hash':digest(text),'profile_hash':digest(e.s['narration_profile']),'paragraphs':[{'id':p['id'],'text_hash':digest(p['text']),'nature':'GREETING_CLOSING' if p['text']==closing else 'FACT','claims':['C001'],'sources':['SRC001'],'qualifications':[]} for p in e.s['script']['paragraphs']]})
+    narration.import_map(e,{'basis_hash':e.stage_signature('outline'),'script_hash':digest(text),'profile_hash':digest(e.s['narration_profile']),'paragraphs':[
+        {'id':p['id'],'text_hash':digest(p['text']),'qualifications':['合成示例，仅验证软件'],
+         **({'nature':'GREETING_CLOSING','claims':[],'sources':[]} if p['text']==closing else
+            {'chapter':'CH1','nature':'FACT','claims':['C001'],'sources':['SRC001']})}
+        for p in e.s['script']['paragraphs']]})
     settings=calibrated_state()['timing_calibration']['settings']
     data={'settings':settings,'settings_confirmed':True,'evidence':'SYNTHETIC','samples':[{'file':str(wav(tmp_path/f'sample{i}.wav',60)),'text':'字'*220,'review':{'reviewer':'synthetic','text_matches':True,'listened':True,'evidence':'not real listening'}} for i in range(2)]}
     timing.calibrate(e,data);timing.measure_estimate(e)
     for role in ROLES:
         if role in ('evidence','outline'):continue
-        r=review(e,role);r.update(narration_profile_hash=digest(e.s['narration_profile']),narration_evidence='SYNTHETIC ONLY');e.review(r)
+        r=review(e,role)
+        anchors = {'fact':['attribution'], 'oral':['listen'], 'clean':['edit'],
+                   'coherence':['link'], 'narrative':['opening','turn','payoff']}[role]
+        r.update(narration_profile_hash=digest(e.s['narration_profile']),narration_evidence={
+            key:{'paragraph':p['id'],'quote':p['text'][:4],'reason':'SYNTHETIC ONLY '+key}
+            for key,p in zip(anchors,e.s['script']['paragraphs'])})
+        e.review(r)
     result=run(root,e.s['episode'])
     assert result['run_state']=='WAITING_USER',result
     assert any(c['action']=='lock' for c in result['completed'])

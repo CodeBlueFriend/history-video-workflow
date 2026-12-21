@@ -16,6 +16,12 @@ def action(episode):
     elif view['phase']=='SCRIPT_REVIEW':
         if not s.get('script'):
             kind='writer-task';reason='写稿任务已具备时可交给Codex执行；尚无自动写作服务'
+        elif kind in ('paragraph-evidence', 'timing'):
+            reason='；'.join(view['blocked_by'])
+            if kind == 'timing' and not s.get('estimate'):
+                state = 'RUNNABLE'
+        elif kind == 'review-packet' and s.get('writing_rules',{}).get('story_editor'):
+            reason='；'.join(view['blocked_by'])
         elif (s.get('timing_contract_version') and not s.get('timing_calibration')
               and not s.get('direct_audio_policy')
               and (s.get('user_audio_acceptance') or {}).get('status') != 'USER_ACCEPTED_AS_AUDIO_ACCEPTANCE'):
@@ -54,11 +60,23 @@ def run(root,name,max_steps=12):
         with exclusive(root):
             ep=Episode(root,name);a=action(ep)
             if a['run_state']!='RUNNABLE':
+                if any(j.get('state') == 'RUNNING' for j in ep.s.get('external_jobs', [])):
+                    return {'completed':completed,'next':a,'run_state':a['run_state']}
                 if a['action_type']=='writer-task':
                     try:
                         from .narration import writer_packet
                         a['task_packet']=writer_packet(ep)
                     except WorkflowError as exc:a['stop_reason']=str(exc)
+                elif a['action_type']=='paragraph-evidence':
+                    from .editorial import map_task
+                    a['task_packet'] = map_task(ep)
+                elif a['action_type']=='review-packet':
+                    from .editorial import enabled, ANCHORS
+                    if enabled(ep.s):
+                        a['review_packets'] = {
+                            role: ep.review_packet(role) for role in ANCHORS
+                            if ep.s['reviews'].get(role, {}).get('input_hash') != ep.signature()
+                            or ep.s['reviews'][role].get('conclusion') != 'PASS'}
                 return {'completed':completed,'next':a,'run_state':a['run_state']}
             if a['action_id'] in seen:return {'completed':completed,'next':a,'run_state':'BLOCKED','stop_reason':'相同动作和输入未产生可验证推进'}
             seen.add(a['action_id'])
@@ -76,6 +94,9 @@ def run(root,name,max_steps=12):
             try:
                 k=a['action_type']
                 if k=='lock':result=ep.lock()
+                elif k=='timing':
+                    from .timing import measure_estimate
+                    result = measure_estimate(ep)
                 elif k=='minimax-package':
                     from .minimax import package
                     result=package(ep)

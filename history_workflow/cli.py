@@ -33,6 +33,8 @@ def parser():
     for name in ('timing-calibrate','timing-use','timing-policy','audio-settings','paragraph-evidence','chapter-budget','playback-register'):
         q=sub.add_parser(name); q.add_argument('episode'); q.add_argument('file',type=Path)
     q=sub.add_parser('writer-task'); q.add_argument('episode')
+    q=sub.add_parser('script-check', help='只读定位口播复述、编辑说明、章节和证据疑点')
+    q.add_argument('episode')
     q=sub.add_parser('continue-episode', help='执行当前或指定集到真实等待'); q.add_argument('episode',nargs='?')
     q = sub.add_parser('research-start', help='明确选择卡片或指定历史词，只建研究会话'); q.add_argument('file', type=Path)
     q = sub.add_parser('research-show', help='恢复明确研究会话'); q.add_argument('session')
@@ -115,7 +117,7 @@ def parser():
     q.add_argument('episode'); q.add_argument('stage', choices=['research','writing','audio_review','image_generation','image_review','uploads','timeline','render','quality_review','delivery'])
     q.add_argument('action', choices=['start','pause','resume','finish']); q.add_argument('--note', default='')
     q = sub.add_parser('content', help='导入资料、提纲或文稿；不自动生成历史事实')
-    q.add_argument('episode'); q.add_argument('kind', choices=['source','claim','timeline','disputes','outline','script']); q.add_argument('file', type=Path); q.add_argument('--reopen-reason')
+    q.add_argument('episode'); q.add_argument('kind', choices=['source','claim','claim-archive','timeline','disputes','outline','script']); q.add_argument('file', type=Path); q.add_argument('--reopen-reason')
     q = sub.add_parser('stage-packet', help='写稿前的资料/提纲独立审核包')
     q.add_argument('episode'); q.add_argument('role', choices=['evidence','outline'])
     q = sub.add_parser('stage-review', help='导入真实前置审核记录')
@@ -293,6 +295,9 @@ def main(argv=None):
                     from .narration import import_map, chapters
                     from .playback import register
                     result={'timing-calibrate':calibrate,'timing-use':use_profile,'timing-policy':set_policy,'audio-settings':audio_settings,'paragraph-evidence':import_map,'chapter-budget':chapters,'playback-register':register}[cmd](episode,read(args.file))
+                elif cmd == 'script-check':
+                    from .editorial import report
+                    result = report(episode)
                 elif cmd == 'writer-task':
                     from .narration import writer_packet
                     result=writer_packet(episode)
@@ -419,6 +424,10 @@ def main(argv=None):
                     data = args.file.read_text(encoding='utf-8') if args.kind=='outline' else read(args.file)
                     result = episode.content(args.kind, data, args.reopen_reason)
                     if args.kind == 'script':
+                        from .editorial import enabled
+                        if enabled(episode.s):
+                            from .story_signals import analyze
+                            result['editor_hints'] = analyze(episode.s['script']['paragraphs'])
                         try:
                             result['preflight'] = save_preflight(episode)
                         except WorkflowError as error:

@@ -2,6 +2,8 @@
 
 2026-11-10。依据 `incoming/handoff_v8_20261110` 的交接包实施。当前工作区已迁移默认配置，旧集保留原状态。本文件说明已实现的接口与实际边界，验收记录见 `reports/v8-implementation/V8实施与验收报告.md`。
 
+2026-12-21 更新见[文稿规则 v13](story-editor.md)。新稿的段落表由 `continue-episode` 生成模板，增加资料和章节的 `basis_hash`，叙事段另填 `chapter`。正文复读在时长确认之前完成。旧集继续使用原规则。
+
 ## 架构
 
 ```mermaid

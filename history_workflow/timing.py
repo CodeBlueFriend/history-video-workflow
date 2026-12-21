@@ -184,7 +184,7 @@ def calibrate(episode,data):
     cfg=copy.deepcopy(episode.s.get('minimax_config_snapshot') or config(episode.root));cfg['readings']=data.get('readings',{});require(settings['model']==cfg['model'],'样音模型与MiniMax派生配置不一致')
     c={'samples':stored,'settings':settings,'readings':data.get('readings',{}),'rate':60*units/seconds_sum,'rate_range':[min(rates),max(rates)],'minimax_config':cfg,'evidence':data['evidence']}
     c['hash']=digest(c)
-    if episode.s.get('timing_calibration',{}).get('hash')==c['hash']:return {**c,'reused':True}
+    if (episode.s.get('timing_calibration') or {}).get('hash')==c['hash']:return {**c,'reused':True}
     episode.s.setdefault('timing_calibration_history',[]).append(copy.deepcopy(c))
     episode.s['timing_calibration']=c
     episode.s['estimate']=None
